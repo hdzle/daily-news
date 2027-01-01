@@ -7,7 +7,7 @@
 //
 // Bump CACHE_VERSION whenever you change the app shell — old caches get cleaned up.
 
-const CACHE_VERSION = "v12";
+const CACHE_VERSION = "v13";
 const CACHE_NAME = "hawi-news-shell-" + CACHE_VERSION;
 
 // Files that make up the offline-capable app shell.

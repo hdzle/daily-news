@@ -371,14 +371,14 @@
     right: 0;
     bottom: 0;
     z-index: 90;
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--surface-2);
+    color: var(--ink);
     padding: 1.25rem 1.5rem 1.75rem;
     display: flex;
     flex-direction: column;
     border-top-left-radius: var(--radius-xl);
     border-top-right-radius: var(--radius-xl);
-    box-shadow: 0 -16px 40px rgba(26, 26, 26, 0.32);
+    box-shadow: 0 -16px 40px rgba(26, 26, 26, 0.18);
     max-height: 82vh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -399,7 +399,7 @@
     width: 36px;
     height: 4px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.22);
+    background: var(--ink-5);
     margin: 0 auto 1rem;
     flex-shrink: 0;
   }
@@ -430,12 +430,12 @@
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    color: rgba(255, 255, 255, 0.7);
-    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink-3);
+    background: var(--surface);
     transition: background-color 0.15s, color 0.15s;
     z-index: 1;
   }
-  .brief-close:hover { background: rgba(255, 255, 255, 0.12); color: var(--bg); }
+  .brief-close:hover { background: var(--surface-3); color: var(--ink); }
   .brief-close svg { width: 14px; height: 14px; }
 
   @media (min-width: 64rem) {
@@ -453,12 +453,12 @@
       max-height: 720px;
       transition: none;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+      scrollbar-color: var(--ink-5) transparent;
     }
     .brief::-webkit-scrollbar { width: 6px; }
     .brief::-webkit-scrollbar-track { background: transparent; }
-    .brief::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 3px; }
-    .brief::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+    .brief::-webkit-scrollbar-thumb { background: var(--ink-5); border-radius: 3px; }
+    .brief::-webkit-scrollbar-thumb:hover { background: var(--ink-4); }
     /* No grab handle on desktop */
     .brief::before { display: none; }
     /* No close button on desktop */
@@ -472,20 +472,20 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--ink-3);
     margin-bottom: 1rem;
   }
   .brief h3 {
     font-size: 1.5rem;
     line-height: 1.25;
-    color: var(--bg);
+    color: var(--ink);
     letter-spacing: -0.015em;
   }
   .brief-article p.body {
     margin-top: 0.75rem;
     font-size: 0.875rem;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.82);
+    color: var(--ink-2);
   }
   .brief-article p.body-first { margin-top: 1rem; }
   .brief .tags {
@@ -495,8 +495,8 @@
   .brief .tags span {
     padding: 0.25rem 0.625rem;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.7);
+    background: var(--surface);
+    color: var(--ink-3);
     font-size: 0.6875rem;
     font-weight: 500;
   }
@@ -505,18 +505,18 @@
     display: inline-flex; align-items: center; gap: 0.4rem;
     padding: 0.5rem 0.875rem;
     border-radius: var(--radius-md);
-    background: var(--bg);
-    color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
     font-size: 0.8125rem;
     font-weight: 500;
     transition: transform 0.15s, background-color 0.15s;
   }
   .read-source:hover { transform: translateY(-1px); }
-  .angles { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.14); }
+  .angles { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--ink-5); }
   .angles h4 { margin: 0 0 .25rem; font-size: .875rem; font-weight: 600; }
   .angle { display: block; padding: .75rem 0; color: inherit; text-decoration: none; }
-  .angle + .angle { border-top: 1px solid rgba(255,255,255,.08); }
-  .angle-source { display: block; font-size: .75rem; opacity: .7; }
+  .angle + .angle { border-top: 1px solid var(--rule); }
+  .angle-source { display: block; font-size: .75rem; color: var(--ink-3); }
   .angle-title { display: block; margin-top: .2rem; font-size: .9375rem; line-height: 1.4; }
   .angle:hover .angle-title { text-decoration: underline; }
   .read-source svg { width: 13px; height: 13px; }
@@ -524,15 +524,15 @@
     display: inline-flex; align-items: center; gap: 0.4rem;
     padding: 0.5rem 0.875rem;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--bg);
+    background: var(--surface);
+    color: var(--ink);
     font-size: 0.8125rem;
     font-weight: 500;
     transition: background-color 0.15s;
   }
-  .mark-read:hover { background: rgba(255, 255, 255, 0.14); }
-  .mark-read.is-read { background: var(--read); color: var(--bg); }
-  .mark-read.is-read:hover { background: #5a7a5d; }
+  .mark-read:hover { background: var(--surface-3); }
+  .mark-read.is-read { background: #4a7a52; color: var(--bg); }
+  .mark-read.is-read:hover { background: #3f6946; }
   .mark-read svg { width: 13px; height: 13px; }
 
   .caught-up {
@@ -818,13 +818,13 @@
     display: inline-flex; align-items: center; gap: 0.4rem;
     padding: 0.5rem 0.875rem;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--bg);
+    background: var(--surface);
+    color: var(--ink);
     font-size: 0.8125rem;
     font-weight: 500;
     transition: background-color 0.15s;
   }
-  .save-action:hover { background: rgba(255, 255, 255, 0.14); }
+  .save-action:hover { background: var(--surface-3); }
   .save-action.is-saved { background: var(--accent); color: var(--bg); }
   .save-action.is-saved:hover { background: var(--accent-deep); }
   .save-action svg { width: 13px; height: 13px; }
@@ -961,11 +961,11 @@
   .skel-line.short { width: 30%; }
   .skel-line.title { height: 1.125rem; width: 85%; margin-top: 0.25rem; }
   .skel-line.body { width: 95%; }
-  .skel-aside { display: none; padding: 1.5rem; background: var(--ink); }
+  .skel-aside { display: none; padding: 1.5rem; background: var(--surface-2); }
   @media (min-width: 64rem) { .skel-aside { display: block; } }
-  .skel-aside .l1 { height: 0.75rem; width: 7rem; background: rgba(255,255,255,0.1); border-radius: 4px; }
-  .skel-aside .l2 { height: 1.5rem; width: 100%; margin-top: 1.25rem; background: rgba(255,255,255,0.1); border-radius: 4px; }
-  .skel-aside .l3 { height: 5rem; width: 100%; margin-top: 1rem; background: rgba(255,255,255,0.06); border-radius: 4px; }
+  .skel-aside .l1 { height: 0.75rem; width: 7rem; background: var(--surface-3); border-radius: 4px; }
+  .skel-aside .l2 { height: 1.5rem; width: 100%; margin-top: 1.25rem; background: var(--surface-3); border-radius: 4px; }
+  .skel-aside .l3 { height: 5rem; width: 100%; margin-top: 1rem; background: var(--surface-3); border-radius: 4px; }
 
   .error-state { padding: 2rem 1.5rem; }
   .error-box {
