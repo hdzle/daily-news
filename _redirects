@@ -38,9 +38,8 @@
 /feeds/dw-top-stories https://rss.dw.com/rdf/rss-en-top 200
 /feeds/africanews https://www.africanews.com/feed/rss 200
 /feeds/allafrica https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf 200
-/feeds/south-china-morning-post https://www.scmp.com/rss/91/feed 200
-/feeds/dawn https://www.dawn.com/feeds/world 200
+/feeds/south-china-morning-post https://www.scmp.com/rss/91/feed/ 200
 /feeds/mercopress https://en.mercopress.com/rss 200
 /feeds/the-africa-report https://www.theafricareport.com/feed/ 200
 /feeds/daily-maverick https://www.dailymaverick.co.za/dmrss/ 200
-/feeds/scmp-tech https://www.scmp.com/rss/36/feed 200
+/feeds/scmp-tech https://www.scmp.com/rss/36/feed/ 200

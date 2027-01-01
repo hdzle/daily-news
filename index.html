@@ -1169,9 +1169,8 @@ const SOURCES = [
   { name: "Africanews",        region: "Africa",  weight: 1.05, categories: ["world"],                 url: "https://www.africanews.com/feed/rss" },
   { name: "AllAfrica",         region: "Africa",  weight: 1.00, categories: ["world", "business"],     url: "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
     topics: { world: /Conflict, Peace|External Relations|International Organi/, business: /Economy, Business/ } },
-  { name: "South China Morning Post", region: "Hong Kong", weight: 1.05, categories: ["world", "business"], url: "https://www.scmp.com/rss/91/feed",
+  { name: "South China Morning Post", region: "Hong Kong", weight: 1.05, categories: ["world", "business"], url: "https://www.scmp.com/rss/91/feed/",
     topics: { world: /\/news\/(world|asia|china)\/|\/week-asia\/politics\//, business: /\/(business|economy)\// } },
-  { name: "Dawn",              region: "Pakistan", weight: 1.05, categories: ["world"],                url: "https://www.dawn.com/feeds/world" },
   { name: "MercoPress",        region: "Uruguay", weight: 1.05, categories: ["world", "politics", "business", "culture"], url: "https://en.mercopress.com/rss",
     topics: { world: /International/, politics: /Politics/, business: /Economy|Energy/, culture: /Entertainment/ } },
 
@@ -1202,7 +1201,7 @@ const SOURCES = [
   { name: "Ars Technica",          region: "US",      weight: 1.05, categories: ["technology"],        url: "https://feeds.arstechnica.com/arstechnica/index" },
   { name: "Guardian Tech",         region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://www.theguardian.com/uk/technology/rss" },
   { name: "BBC Technology",        region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
-  { name: "SCMP Tech",             region: "Hong Kong", weight: 1.05, categories: ["technology"],      url: "https://www.scmp.com/rss/36/feed",
+  { name: "SCMP Tech",             region: "Hong Kong", weight: 1.05, categories: ["technology"],      url: "https://www.scmp.com/rss/36/feed/",
     topics: { technology: /\.com\/tech\// } },
 
   // ===== CULTURE: books, film, music, art — globally =====
@@ -1276,7 +1275,6 @@ const REGION_FLAGS = {
   "Qatar": "🇶🇦",
   "Japan": "🇯🇵",
   "Hong Kong": "🇭🇰",
-  "Pakistan": "🇵🇰",
   "South Africa": "🇿🇦",
   "Uruguay": "🇺🇾",
   "Africa": "🌍",

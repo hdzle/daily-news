@@ -1,6 +1,6 @@
 # Hawi's Daily News
 
-A one-page news briefing. It reads 44 free feeds from newsrooms around the world and shows the five top stories in each of six sections: World, Politics, Business, AI & Tech, Culture and Sports.
+A one-page news briefing. It reads 43 free feeds from newsrooms around the world and shows the five top stories in each of six sections: World, Politics, Business, AI & Tech, Culture and Sports.
 
 I built it with AI because I was tired of checking 20 different news sources.
 
