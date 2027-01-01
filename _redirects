@@ -6,7 +6,6 @@
 /feeds/deutsche-welle https://rss.dw.com/rdf/rss-en-world 200
 /feeds/npr-world https://feeds.npr.org/1004/rss.xml 200
 /feeds/guardian-world https://www.theguardian.com/world/rss 200
-/feeds/cnn-world http://rss.cnn.com/rss/edition_world.rss 200
 /feeds/politico https://rss.politico.com/politics-news.xml 200
 /feeds/guardian-politics https://www.theguardian.com/politics/rss 200
 /feeds/bbc-politics https://feeds.bbci.co.uk/news/politics/rss.xml 200

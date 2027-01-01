@@ -1162,7 +1162,6 @@ const SOURCES = [
   { name: "Deutsche Welle",    region: "Germany", weight: 1.05, categories: ["world"],                 url: "https://rss.dw.com/rdf/rss-en-world" },
   { name: "NPR World",         region: "US",      weight: 1.05, categories: ["world"],                 url: "https://feeds.npr.org/1004/rss.xml" },
   { name: "Guardian World",    region: "UK",      weight: 1.05, categories: ["world"],                 url: "https://www.theguardian.com/world/rss" },
-  { name: "CNN World",         region: "US",      weight: 1.00, categories: ["world"],                 url: "http://rss.cnn.com/rss/edition_world.rss" },
 
   // ===== POLITICS & CURRENT AFFAIRS: government, elections, policy, civic life =====
   { name: "Politico",                region: "US",      weight: 1.10, categories: ["politics"],        url: "https://rss.politico.com/politics-news.xml" },
@@ -1243,6 +1242,7 @@ const CACHE_MAX_MS = 24 * 60 * 60 * 1000;   // after this, don't show old storie
 const FEED_TIMEOUT_MS = 10000;              // give up on a feed after this long
 const FIRST_PAINT_MS = 2000;                // with no saved stories, show what has arrived by now
 const PER_CATEGORY = 5;
+const MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000; // a shorter section is better than old news
 
 // Flags by region — used in story meta and feed status panel.
 // Falls back to a globe emoji for unknown regions.
@@ -1443,7 +1443,8 @@ function parseFeed(xmlText, source) {
       link = textOf(node, "link");
     }
     const rawSummary = textOf(node, "description") || textOf(node, "summary") || textOf(node, "content") || "";
-    const pub = textOf(node, "pubDate") || textOf(node, "published") || textOf(node, "updated") || "";
+    // Deutsche Welle uses <dc:date>, which the browser finds as "date".
+    const pub = textOf(node, "pubDate") || textOf(node, "published") || textOf(node, "updated") || textOf(node, "date") || "";
     if (!title || !link) return;
     items.push({
       title: cleanText(title),
@@ -1511,6 +1512,9 @@ function cleanText(s) { return (s || "").replace(/\s+/g, " ").trim(); }
 // Match whole words, so "ai" doesn't match "said". Plurals count.
 const SIG_PATTERNS = SIG_TERMS.map((t) => new RegExp("\\b" + t + "(s|es)?\\b"));
 
+// Stories with no date stay in: Nikkei Asia never gives one.
+function isTooOld(item) { return !!item.publishedAt && Date.now() - new Date(item.publishedAt) > MAX_AGE_MS; }
+
 function scoreItem(item) {
   let score = item.sourceWeight || 1;
   if (item.publishedAt) {
@@ -1559,6 +1563,7 @@ function groupByCategory(allItems, forEval) {
   const pools = {};
   CATEGORIES.forEach((c) => (buckets[c.id] = []));
   for (const item of allItems) {
+    if (isTooOld(item)) continue;
     for (const cat of item.categories) {
       if (buckets[cat]) buckets[cat].push(item);
     }
@@ -2076,7 +2081,7 @@ function renderStories(cat) {
   const stories = el("div", { class: "stories" });
 
   if (!cat.items.length) {
-    stories.append(el("div", { class: "empty-state" }, "No stories were returned for this category."));
+    stories.append(el("div", { class: "empty-state" }, "No stories from the last three days."));
     wrap.append(stories);
     return wrap;
   }
