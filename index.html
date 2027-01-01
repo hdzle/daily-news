@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Hawi's Daily News</title>
-<meta name="description" content="A daily global briefing pulled from reputable international newsrooms. Five high-signal stories per section." />
+<meta name="description" content="A calm news page that shows how different countries tell the same story. Five stories in each of six sections, from 43 feeds around the world." />
 <meta name="theme-color" content="#1a1a1a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1002,7 +1002,7 @@
           <p class="tagline">See how different countries tell the same story. <a href="https://github.com/hdzle/daily-news#why-i-built-this" target="_blank" rel="noreferrer">Why I built this</a></p>
         </div>
         <div class="head-controls">
-          <div class="vibe-chip vibe-quiet" id="vibe-chip" title="Today's vibe — based on headline keywords">
+          <div class="vibe-chip vibe-quiet" id="vibe-chip" title="The mood of today's headlines, worked out from the words in them">
             <span class="vibe-emoji" id="vibe-emoji">🌐</span>
             <span class="vibe-label" id="vibe-label">Loading…</span>
           </div>
@@ -1060,8 +1060,7 @@
           </summary>
           <div class="feed-status-list" id="feed-status-list"></div>
         </details>
-        <p id="section-note"></p>
-        <p>Ranked by recency &amp; significance. Sources cached for 30 minutes. Refresh to pull the latest.</p>
+        <p>Stories are picked by rules, not AI. <a href="https://github.com/hdzle/daily-news#how-it-picks-stories" target="_blank" rel="noreferrer">How it works</a></p>
         <a class="clear-read" id="clear-read" href="#">Clear read history</a>
       </footer>
     </div>
@@ -1143,17 +1142,17 @@ const SOURCES = [
 ];
 
 const CATEGORIES = [
-  { id: "world",      label: "World",     brief: "Cross-border developments, conflict, diplomacy, and major shifts in global affairs.",
+  { id: "world",      label: "World",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></svg>' },
-  { id: "politics",   label: "Politics & Current Affairs",  brief: "Government, elections, policy, protest, and the public-life stories shaping how societies are governed.",
+  { id: "politics",   label: "Politics & Current Affairs",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>' },
-  { id: "business",   label: "Business",  brief: "Markets, macro, deals, and corporate moves from the US, Europe, and Asia.",
+  { id: "business",   label: "Business",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>' },
-  { id: "technology", label: "AI & Tech", brief: "Artificial intelligence, platforms, and the technical work reshaping daily life worldwide.",
+  { id: "technology", label: "AI & Tech",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/></svg>' },
-  { id: "culture",    label: "Culture",   brief: "Books, film, music, art, and the ideas behind them — across continents.",
+  { id: "culture",    label: "Culture",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>' },
-  { id: "sports",     label: "Sports",    brief: "Headlines from football, the Olympics, tennis, basketball, and major leagues worldwide.",
+  { id: "sports",     label: "Sports",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>' }
 ];
 
@@ -1838,11 +1837,6 @@ function render() {
     center.append(renderStories(cat));
   }
 
-  if (state.data) {
-    const cat = state.data.categories.find((c) => c.id === state.selectedCategoryId) || state.data.categories[0];
-    document.getElementById("section-note").textContent = cat.label + ": " + cat.brief;
-  }
-
   renderFeedStatus();
   renderModal();
 
@@ -1867,15 +1861,15 @@ function renderVibe() {
   if (!state.data || state.status !== "ready") {
     chip.className = "vibe-chip vibe-quiet";
     emoji.textContent = "🌐";
-    label.textContent = state.status === "loading" ? "Reading vibes…" : "—";
-    chip.title = "Today's vibe — based on headline keywords";
+    label.textContent = state.status === "loading" ? "Loading…" : "—";
+    chip.title = "The mood of today's headlines, worked out from the words in them";
     return;
   }
   const vibe = computeVibe(state.data);
   chip.className = "vibe-chip vibe-" + vibe.id;
   emoji.textContent = vibe.emoji;
   label.textContent = vibe.label;
-  chip.title = `Vibe of the day: ${vibe.label}${vibe.sub ? " — " + vibe.sub : ""}`;
+  chip.title = `The mood of today's headlines: ${vibe.label}${vibe.sub ? " (" + vibe.sub + ")" : ""}`;
 }
 
 // The top story has its own card, so the section's list leaves it out.
