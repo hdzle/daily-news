@@ -9,8 +9,8 @@ A calm news page that shows how different countries tell the same story.
 - **What I'm testing:** whether AI would pick better stories than my simple rules. I set the bar before I started ([how the test works](#would-ai-pick-better))
 
 <p>
-  <img src="images/laptop.png" alt="The news page on a laptop, with a top story, six sections and a list of stories" width="66%">
-  <img src="images/phone.png" alt="A story open on a phone, with headlines about it from other countries underneath" width="27%">
+  <img src="images/laptop.jpg" alt="The news page on a laptop, with a top story, six sections and a list of stories" width="66%">
+  <img src="images/phone.jpg" alt="A story open on a phone, with headlines about it from other countries underneath" width="27%">
 </p>
 
 I built it with AI because I was tired of checking 20 different news sources.
