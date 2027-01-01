@@ -988,6 +988,7 @@
     text-align: center;
   }
   .footer .feed-status { max-width: 26rem; margin: 0 auto 1rem; text-align: left; }
+  .footer p a { text-decoration: underline; text-underline-offset: 2px; }
   .clear-read { display: inline-block; padding: 0.75rem; text-decoration: underline; text-underline-offset: 2px; }
   .clear-read:hover { color: var(--ink); }
 </style>
@@ -1641,7 +1642,9 @@ function readCache() {
     if (age > CACHE_MAX_MS) return null;
     // A load where most feeds failed is worth showing, but not worth keeping for 30 minutes.
     const mostlyWorked = obj.data.sourceCount >= obj.data.totalSources / 2;
-    return { data: obj.data, fresh: age <= CACHE_TTL_MS && mostlyWorked };
+    // If the list of feeds has changed since, fetch again.
+    const sameFeeds = obj.data.totalSources === SOURCES.length;
+    return { data: obj.data, fresh: age <= CACHE_TTL_MS && mostlyWorked && sameFeeds };
   } catch (e) { return null; }
 }
 function writeCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (e) {} }
@@ -1719,10 +1722,11 @@ async function loadBriefing(forceRefresh) {
 function applyData(data) {
   // Keep the reader's place when new stories replace old ones.
   const oldCat = state.data ? state.data.categories.find((c) => c.id === state.selectedCategoryId) : null;
-  const reading = oldCat ? oldCat.items.find((i) => i.id === state.selectedItemId) : null;
+  const reading = oldCat ? oldCat.items.find((i) => i.id === state.selectedItemId) || (!state.selectedItemId && state.reading) || null : null;
   const cat = data.categories.find((c) => c.id === state.selectedCategoryId) || data.categories[0];
   const same = reading ? cat.items.find((i) => i.url === reading.url) : null;
-  if (state.briefOpen && reading && !same) {
+  const isPhone = window.matchMedia("(max-width: 63.99rem)").matches;
+  if (state.briefOpen && reading && !same && isPhone) {
     // They're reading a story that is about to drop out. Wait until they close it.
     clearTimeout(state.applyTimer);
     state.applyTimer = setTimeout(() => applyData(data), 1000);
@@ -1732,7 +1736,9 @@ function applyData(data) {
   state.data = data;
   state.status = "ready";
   state.selectedCategoryId = cat.id;
-  state.selectedItemId = same ? same.id : firstItemId(cat, data);
+  // On a laptop the preview never closes, so keep their story in it and update the list.
+  state.reading = state.briefOpen && !same ? reading : null;
+  state.selectedItemId = same ? same.id : state.reading ? null : firstItemId(cat, data);
   render();
 }
 
@@ -2159,7 +2165,7 @@ function renderStories(cat) {
     onclick: () => { state.briefOpen = false; render(); }
   });
 
-  const selected = cat.items.find((i) => i.id === state.selectedItemId) || list[0] || cat.items[0];
+  const selected = cat.items.find((i) => i.id === state.selectedItemId) || (!state.selectedItemId && state.reading) || list[0] || cat.items[0];
   const briefPanel = el("aside", {
     class: "brief" + (state.briefOpen ? " is-open" : ""),
     "aria-hidden": state.briefOpen ? "false" : "true"
