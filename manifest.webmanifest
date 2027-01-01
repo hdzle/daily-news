@@ -1,7 +1,7 @@
 {
   "name": "Hawi's Daily News",
   "short_name": "Daily News",
-  "description": "A daily global briefing pulled from reputable international newsrooms.",
+  "description": "A calm news page that shows how different countries tell the same story.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
