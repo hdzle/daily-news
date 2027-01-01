@@ -4,7 +4,7 @@ A calm news page. Five stories in each of six sections, readable in five minutes
 
 ## Files
 
-- `index.html`: the whole app. Feeds are in `SOURCES`, ranking is in `scoreItem`, `countCountries` and `groupByCategory`. A feed that covers several subjects needs `topics`
+- `index.html`: the whole app. Feeds are in `SOURCES`, ranking is in `scoreItem`, `countCountries` and `groupByCategory`. A feed that covers several subjects needs `topics`, and one that charges needs `paywall: true`. `angleFinder` matches the same story across countries
 - `_redirects`: one line per feed. Netlify fetches the feed and serves it at `/feeds/<name>`. Every feed in `SOURCES` needs a matching line
 - `eval.html`: a blind test of rules against AI
 - `sw.js`: offline support. Raise `CACHE_VERSION` whenever a page changes. It must never cache `/feeds/`
