@@ -1,10 +1,19 @@
 # Hawi's Daily News
 
-A one-page news briefing. It reads 43 free feeds from newsrooms around the world and shows the five top stories in each of six sections: World, Politics, Business, AI & Tech, Culture and Sports.
-
-I built it with AI because I was tired of checking 20 different news sources.
+A calm news page that shows how different countries tell the same story.
 
 **Try it:** https://hdizzles-daily-news.netlify.app
+
+- **What it does:** reads 43 free feeds from around the world and shows five stories in each of six sections. No country gets more than two in a section
+- **What's different:** open a big story and you see how outlets in other countries headlined it
+- **What I'm testing:** whether AI would pick better stories than my simple rules. I set the bar before I started ([how the test works](#would-ai-pick-better))
+
+<p>
+  <img src="images/laptop.jpg" alt="The news page on a laptop, with a top story, six sections and a list of stories" width="66%">
+  <img src="images/phone.jpg" alt="A story open on a phone, with headlines about it from other countries underneath" width="27%">
+</p>
+
+I built it with AI because I was tired of checking 20 different news sources.
 
 ## Why I built this
 
