@@ -1,6 +1,6 @@
 # Hawi's Daily News
 
-A one-page news briefing. It reads 37 free feeds from newsrooms around the world and shows the five top stories in each of six sections: World, Politics, Business, AI & Tech, Culture and Sports.
+A one-page news briefing. It reads 36 free feeds from newsrooms around the world and shows the five top stories in each of six sections: World, Politics, Business, AI & Tech, Culture and Sports.
 
 I built it with AI because I was tired of checking 20 different news sources.
 
@@ -14,7 +14,7 @@ The ranking is rules. There is no AI in it. Each story's score adds up:
 2. **Freshness:** up to 1.5 points, fading over the day
 3. **Keywords:** 0.25 points for each important word, such as "election" or "interest rate", up to three
 
-Headlines that start the same way are merged. Then each feed gets one story per section, and only gets a second if there aren't enough others.
+Headlines that start the same way are merged. Then each feed gets one story per section, and only gets a second if there aren't enough others. Stories older than three days are left out, even if that means a section has fewer than five.
 
 There is also a one-word "vibe" for the day, worked out from the words in the headlines.
 
@@ -42,7 +42,7 @@ Version 2:
 
 The plan: ten rounds on different days. I'll only swap the rules for AI if it matches clearly more of my picks, because the rules are free and instant.
 
-**Results so far:** none yet.
+**Results so far:** none yet. Two practice rounds don't count, because the rules changed after them.
 
 What this doesn't test: it measures agreement with one person, me, not which news matters most.
 
@@ -54,8 +54,7 @@ What this doesn't test: it measures agreement with one person, me, not which new
 
 ## Known issues
 
-- Old stories can fill a gap when a section is short of new ones
-- Deutsche Welle stories have no date, so they rank too low
+- Nikkei Asia's feed gives no dates, so its stories rank low and can't be checked for age
 
 ## Run it
 

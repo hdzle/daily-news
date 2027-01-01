@@ -20,7 +20,7 @@ A calm news page. Five stories in each of six sections, readable in five minutes
 - Don't swap the rules for AI ranking until the eval says it's better
 - Plan first, make one change at a time, and test with real feeds using `netlify dev`
 
-## Good first tasks
+## While the eval is running
 
-1. Read `dc:date`, so Deutsche Welle stories get a date
-2. Don't let stories older than three days fill a section
+- Leave the ranking, keywords and feed list alone until all ten rounds are done. Layout changes are fine
+- Keep the storage names that start with `hawi-daily-news`. The results sit behind them

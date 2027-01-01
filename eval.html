@@ -53,10 +53,20 @@ function newRun() {
   const set = read(SET_KEY, null);
   if (!set) return;
   const sections = {};
-  for (const id in set.sections) if (set.sections[id].items.length >= N * 2) sections[id] = set.sections[id];
+  // Skip a section where the rules found fewer than five stories: they could never score full marks.
+  for (const id in set.sections) {
+    const items = set.sections[id].items;
+    if (items.length >= N * 2 && items.filter((s) => s.rule).length === N) sections[id] = set.sections[id];
+  }
   if (!Object.keys(sections).length) return;
   run = { savedAt: set.savedAt, sections, mine: {}, locked: false, ai: null, model: "" };
   write(RUN_KEY, run);
+}
+// Clears every round, and the waiting stories too, because older rules may have picked them.
+function startAgain() {
+  if (!confirm("Delete every round and start again from zero? Download your results first if you want to keep them.")) return;
+  [LOG_KEY, RUN_KEY, SET_KEY].forEach((k) => localStorage.removeItem(k));
+  run = null; tab = null; render(); scrollTo(0, 0);
 }
 if (!run) newRun();
 
@@ -93,7 +103,7 @@ function scores() {
 function render() {
   app.replaceChildren();
   if (!run) {
-    app.append(h("section", null, h("h2", null, "No stories yet"), h("p", null, "Open the news page, let it finish loading, then come back here."), h("a", { href: "./" }, "Open the news")));
+    app.append(h("section", null, h("h2", null, "No stories yet"), h("p", null, "Open the news page, press refresh, let it finish loading, then come back here."), h("a", { href: "./" }, "Open the news")));
     return;
   }
   const ids = Object.keys(run.sections); if (!tab || !run.sections[tab]) tab = ids[0];
@@ -148,7 +158,8 @@ function render() {
     app.append(h("section", null, h("h2", null, `All rounds so far: ${log.length}`),
       h("p", null, `Rules matched ${pct(t.r)} of my picks, AI matched ${pct(t.a)}, and luck would match about ${pct(t.c)}.`),
       h("p", { className: "soft" }, log.length < 10 ? "Too early to call. Do at least 10 rounds on different days." : "Check the gap is steady across days before you trust it."),
-      h("button", { type: "button", onclick: () => { const u = URL.createObjectURL(new Blob([JSON.stringify(log, null, 2)], { type: "application/json" })); h("a", { href: u, download: "eval-results.json" }).click(); setTimeout(() => URL.revokeObjectURL(u), 1000); } }, "Download results")));
+      h("button", { type: "button", onclick: () => { const u = URL.createObjectURL(new Blob([JSON.stringify(log, null, 2)], { type: "application/json" })); h("a", { href: u, download: "eval-results.json" }).click(); setTimeout(() => URL.revokeObjectURL(u), 1000); } }, "Download results"), " ",
+      h("button", { type: "button", onclick: startAgain }, "Start again from zero")));
   }
   const latest = read(SET_KEY, null);
   if (run.ai) app.append(h("button", { type: "button", className: "main", disabled: !latest || latest.savedAt === run.savedAt, onclick: () => { newRun(); tab = null; render(); scrollTo(0, 0); } }, latest && latest.savedAt !== run.savedAt ? "Start a new round" : "Refresh the news to start a new round"));
