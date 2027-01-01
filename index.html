@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hawi's Daily News</title>
+<meta name="description" content="A daily global briefing pulled from reputable international newsrooms. Five high-signal stories per section." />
+<meta name="theme-color" content="#1a1a1a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Daily News" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --surface-2: #f4efe8;
+    --surface-3: #ece6dc;
+    --ink: #1a1a1a;
+    --ink-2: #2d2d2d;
+    --ink-3: #5a5752;
+    --ink-4: #88847d;
+    --ink-5: #b8b3aa;
+    --rule: rgba(26, 26, 26, 0.08);
+    --rule-2: rgba(26, 26, 26, 0.04);
+    --accent: #c94a32;
+    --accent-soft: #fef0eb;
+    --accent-deep: #a8391f;
+    --read: #6b8e6f;
+    --read-soft: #eef3ee;
+    --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.04), 0 1px 3px rgba(26, 26, 26, 0.04);
+    --shadow-md: 0 4px 12px rgba(26, 26, 26, 0.04), 0 2px 4px rgba(26, 26, 26, 0.04);
+    --shadow-lg: 0 12px 32px rgba(26, 26, 26, 0.06), 0 4px 8px rgba(26, 26, 26, 0.04);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+  .display, h1, h2, h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-feature-settings: "ss01", "ss02";
+    letter-spacing: -0.01em;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 50% at 80% 0%, rgba(201, 74, 50, 0.04), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 0% 100%, rgba(29, 122, 114, 0.03), transparent 60%);
+    pointer-events: none;
+  }
+
+  .shell {
+    margin: 0 auto;
+    max-width: 1400px;
+    padding: 1.5rem 1rem 4rem;
+  }
+  @media (min-width: 40rem) { .shell { padding: 2rem 1.5rem 4rem; } }
+  @media (min-width: 64rem) { .shell { padding: 2.5rem 2.5rem 4rem; } }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  @media (min-width: 48rem) {
+    .head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-bottom: 0.875rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 9999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201, 74, 50, 0.18);
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(201, 74, 50, 0.18); }
+    50% { box-shadow: 0 0 0 5px rgba(201, 74, 50, 0.08); }
+  }
+  .title {
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .head-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    align-items: center;
+  }
+  .stamp {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .stamp svg { width: 14px; height: 14px; opacity: 0.7; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: var(--radius-md);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.18s ease;
+  }
+  .btn:hover { background: var(--ink-2); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .btn:disabled { opacity: 0.55; cursor: progress; }
+  .btn svg { width: 14px; height: 14px; }
+  .btn.spinning svg { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .body-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 64rem) {
+    .body-grid {
+      grid-template-columns: 240px minmax(0, 1fr) 320px;
+      gap: 1.75rem;
+    }
+  }
+
+  .nav-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-card .heading {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    margin-bottom: 0.875rem;
+  }
+  .nav { display: flex; flex-direction: column; gap: 0.25rem; }
+  .nav button {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--ink-2);
+    text-align: left;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .nav button:hover { background: var(--surface-2); }
+  .nav button.active { background: var(--ink); color: var(--bg); }
+  .nav button.active .ico { background: rgba(255, 255, 255, 0.14); }
+  .nav button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .nav .ico {
+    height: 28px; width: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    background: var(--surface-2);
+    transition: background-color 0.15s;
+  }
+  .nav .ico svg { width: 14px; height: 14px; }
+  .nav .name { font-size: 0.875rem; font-weight: 500; letter-spacing: -0.01em; }
+  .nav .count {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-4);
+    font-weight: 500;
+  }
+  .nav button.active .count { color: rgba(255, 255, 255, 0.6); }
+
+  .nav-tip {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--ink-3);
+  }
+
+  .center {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .center-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem 1.5rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 40rem) {
+    .center-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+  }
+  .center-head .label-sm {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    margin-bottom: 0.375rem;
+  }
+  .center-head h2 {
+    font-size: clamp(1.625rem, 3vw, 2.125rem);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .center-head .meta {
+    font-size: 0.8125rem;
+    color: var(--ink-4);
+    text-align: left;
+  }
+  @media (min-width: 40rem) { .center-head .meta { text-align: right; } }
+  .center-head .source-count {
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stories-wrap { display: grid; }
+  @media (min-width: 64rem) {
+    .stories-wrap { grid-template-columns: minmax(0, 1fr) 280px; }
+  }
+  .stories { display: flex; flex-direction: column; }
+
+  .story {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 1rem;
+    padding: 1.125rem 1.5rem;
+    text-align: left;
+    width: 100%;
+    transition: background-color 0.15s;
+    border-top: 1px solid var(--rule-2);
+  }
+  .story:first-child { border-top: 0; }
+  .story:hover { background: var(--surface-2); }
+  .story.selected { background: var(--surface-2); }
+  .story.selected::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+  .story:focus-visible {
+    outline: none;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .story-num {
+    height: 28px; width: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    background: var(--surface-2);
+    font-family: "Fraunces", serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin-top: 0.125rem;
+  }
+  .story.selected .story-num { background: var(--ink); color: var(--bg); }
+
+  .story-meta {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-4);
+  }
+  .story-meta .dot {
+    height: 3px; width: 3px;
+    border-radius: 9999px;
+    background: var(--ink-5);
+  }
+  .story-meta .read-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    background: var(--read-soft);
+    color: var(--read);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    font-size: 0.6875rem;
+  }
+  .story-meta .read-pill svg { width: 10px; height: 10px; }
+  .story-title {
+    display: block;
+    font-family: "Fraunces", serif;
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .story.read .story-title { color: var(--ink-3); font-weight: 400; }
+  .story.read .story-num { opacity: 0.55; }
+  .story-summary {
+    display: -webkit-box;
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--ink-3);
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .story.read .story-summary { color: var(--ink-4); }
+
+  /* === BRIEF / STORY PREVIEW ===
+     Desktop (≥64rem): inline right column, scrollable.
+     Mobile (<64rem): a fixed bottom sheet that slides up when a story is selected.
+     Same DOM, different CSS by viewport. */
+
+  /* Default = mobile bottom sheet */
+  .brief {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 1.25rem 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    border-top-left-radius: var(--radius-xl);
+    border-top-right-radius: var(--radius-xl);
+    box-shadow: 0 -16px 40px rgba(26, 26, 26, 0.32);
+    max-height: 82vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Hidden by default */
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1), visibility 0s linear 0.28s;
+  }
+  .brief.is-open {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s;
+  }
+  /* Grab handle at the top of the sheet — visual cue you can dismiss */
+  .brief::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.22);
+    margin: 0 auto 1rem;
+    flex-shrink: 0;
+  }
+  /* Backdrop for mobile sheet */
+  .brief-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 89;
+    background: rgba(26, 26, 26, 0.4);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .brief-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* Close button only visible on mobile */
+  .brief-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.06);
+    transition: background-color 0.15s, color 0.15s;
+    z-index: 1;
+  }
+  .brief-close:hover { background: rgba(255, 255, 255, 0.12); color: var(--bg); }
+  .brief-close svg { width: 14px; height: 14px; }
+
+  @media (min-width: 64rem) {
+    /* Desktop: revert to inline right-rail panel */
+    .brief {
+      position: static;
+      transform: none !important;
+      visibility: visible !important;
+      z-index: auto;
+      border-radius: 0;
+      border-top: 0;
+      border-left: 1px solid var(--rule);
+      box-shadow: none;
+      padding: 1.5rem;
+      max-height: 720px;
+      transition: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    }
+    .brief::-webkit-scrollbar { width: 6px; }
+    .brief::-webkit-scrollbar-track { background: transparent; }
+    .brief::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 3px; }
+    .brief::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+    /* No grab handle on desktop */
+    .brief::before { display: none; }
+    /* No close button on desktop */
+    .brief-close { display: none; }
+    /* No backdrop on desktop */
+    .brief-backdrop { display: none; }
+  }
+
+  .brief .label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+  }
+  .brief h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: var(--bg);
+    letter-spacing: -0.015em;
+  }
+  .brief-article p.body {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .brief-article p.body-first { margin-top: 1rem; }
+  .brief .tags {
+    display: flex; flex-wrap: wrap; gap: 0.375rem;
+    margin-top: 1.25rem;
+  }
+  .brief .tags span {
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.6875rem;
+    font-weight: 500;
+  }
+  .actions { display: flex; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .read-source {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: transform 0.15s, background-color 0.15s;
+  }
+  .read-source:hover { transform: translateY(-1px); }
+  .read-source svg { width: 13px; height: 13px; }
+  .mark-read {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--bg);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background-color 0.15s;
+  }
+  .mark-read:hover { background: rgba(255, 255, 255, 0.14); }
+  .mark-read.is-read { background: var(--read); color: var(--bg); }
+  .mark-read.is-read:hover { background: #5a7a5d; }
+  .mark-read svg { width: 13px; height: 13px; }
+
+  .rail { display: flex; flex-direction: column; gap: 1rem; }
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .progress-card .heading {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    margin-bottom: 0.5rem;
+  }
+  .progress-stat {
+    font-family: "Fraunces", serif;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .progress-stat .total {
+    color: var(--ink-4);
+    font-size: 1.25rem;
+  }
+  .progress-label {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+  .progress-bar {
+    margin-top: 0.875rem;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--read);
+    border-radius: 9999px;
+    transition: width 0.4s ease;
+  }
+  .clear-read {
+    display: inline-block;
+    margin-top: 0.875rem;
+    font-size: 0.75rem;
+    color: var(--ink-4);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .clear-read:hover { color: var(--ink); }
+
+  .section-note {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .section-note .label {
+    font-size: 0.6875rem; font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    margin-bottom: 0.5rem;
+  }
+  .section-note p {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+  .feed-status {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .feed-status > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.875rem 1.125rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background-color 0.15s;
+  }
+  .feed-status > summary::-webkit-details-marker { display: none; }
+  .feed-status > summary:hover { background: var(--surface-2); }
+  .feed-status-summary-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .feed-status-chev {
+    color: var(--ink-4);
+    transition: transform 0.2s ease;
+  }
+  .feed-status[open] .feed-status-chev { transform: rotate(180deg); }
+  .dot-mini {
+    width: 8px; height: 8px;
+    border-radius: 9999px;
+    background: var(--read);
+    flex-shrink: 0;
+  }
+  .dot-mini.warn { background: #d99550; }
+  .dot-mini.error { background: var(--accent); }
+  .dot-mini.loading { background: var(--ink-5); }
+
+  .feed-status-list {
+    border-top: 1px solid var(--rule);
+    max-height: 320px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .feed-status-list::-webkit-scrollbar { width: 5px; }
+  .feed-status-list::-webkit-scrollbar-thumb { background: var(--ink-5); border-radius: 3px; }
+
+  .feed-status-group {
+    padding: 0.5rem 1.125rem 0.25rem;
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--rule-2);
+  }
+  .feed-status-row {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 1.125rem;
+    border-top: 1px solid var(--rule-2);
+    font-size: 0.75rem;
+  }
+  .feed-status-row:first-child { border-top: 0; }
+  .feed-status-row .icon {
+    width: 14px; height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+  .feed-status-row .icon.ok { background: var(--read-soft); color: var(--read); }
+  .feed-status-row .icon.fail { background: var(--accent-soft); color: var(--accent); }
+  .feed-status-row .icon svg { width: 9px; height: 9px; }
+  .feed-status-row .feed-name {
+    color: var(--ink-2);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .feed-status-row.fail .feed-name { color: var(--ink-3); }
+  .feed-status-row .feed-detail {
+    font-size: 0.6875rem;
+    color: var(--ink-4);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .feed-status-row.fail .feed-detail { color: var(--accent); }
+
+  /* === VIBE CHIP === */
+  .vibe-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s;
+    cursor: help;
+  }
+  .vibe-chip:hover { transform: translateY(-1px); }
+  .vibe-chip .vibe-emoji { font-size: 1rem; line-height: 1; }
+  .vibe-chip .vibe-label { font-weight: 600; }
+  .vibe-chip .vibe-sub { color: var(--ink-4); font-size: 0.75rem; }
+  /* vibe colour variants */
+  .vibe-tense    { background: #fef0eb; color: #a8391f; border: 1px solid rgba(201,74,50,0.25); }
+  .vibe-heavy    { background: #f0eef5; color: #5a4880; border: 1px solid rgba(90,72,128,0.2); }
+  .vibe-chaotic  { background: #fff5e0; color: #8a5e10; border: 1px solid rgba(138,94,16,0.2); }
+  .vibe-hopeful  { background: #eef3ee; color: #4a7a52; border: 1px solid rgba(74,122,82,0.2); }
+  .vibe-quiet    { background: #eef0f2; color: #4a5a6a; border: 1px solid rgba(74,90,106,0.2); }
+  .vibe-mixed    { background: #f4efe8; color: #5a5752; border: 1px solid var(--rule); }
+
+  /* === HERO CARD === */
+  .hero {
+    margin-bottom: 1.5rem;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    gap: 1rem;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+    text-align: left;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 48rem) { .hero { padding: 2rem; gap: 1.25rem; grid-template-columns: 1fr auto; align-items: end; } }
+  .hero:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .hero:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(201, 74, 50, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; min-width: 0; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-bottom: 0.875rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    background: rgba(201, 74, 50, 0.15);
+    color: #f5b8a8;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .hero-eyebrow .star {
+    width: 5px; height: 5px;
+    border-radius: 9999px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-family: "Fraunces", serif;
+    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--bg);
+  }
+  .hero-summary {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .hero-meta .dot {
+    height: 3px; width: 3px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .hero-cat-pill {
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+
+  /* === SAVED BUTTON & MODAL === */
+  .saved-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.18s;
+  }
+  .saved-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .saved-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .saved-btn svg { width: 14px; height: 14px; }
+  .saved-btn .count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 0.375rem;
+    border-radius: 9999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Bookmark button inside story rows */
+  .story-row-wrap { position: relative; }
+  .story-row-wrap + .story-row-wrap .story { border-top: 1px solid var(--rule-2); }
+  .story-row-wrap .story { border-top: 0; }
+  .bookmark-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 32px; height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--ink-4);
+    transition: background-color 0.15s, color 0.15s;
+    z-index: 2;
+    background: transparent;
+  }
+  .bookmark-btn:hover { background: var(--surface-3); color: var(--ink); }
+  .bookmark-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .bookmark-btn.is-saved { color: var(--accent); }
+  .bookmark-btn svg { width: 16px; height: 16px; }
+  .story { padding-right: 3.5rem; }
+
+  .save-action {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--bg);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background-color 0.15s;
+  }
+  .save-action:hover { background: rgba(255, 255, 255, 0.14); }
+  .save-action.is-saved { background: var(--accent); color: var(--bg); }
+  .save-action.is-saved:hover { background: var(--accent-deep); }
+  .save-action svg { width: 13px; height: 13px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(26, 26, 26, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 5vh 1rem;
+    animation: fade-in 0.18s ease;
+  }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 640px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slide-up 0.22s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .modal-head h2 {
+    font-family: "Fraunces", serif;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .modal-head .modal-sub {
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    color: var(--ink-4);
+  }
+  .modal-close {
+    width: 32px; height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--ink-3);
+    transition: background-color 0.15s;
+  }
+  .modal-close:hover { background: var(--surface-2); color: var(--ink); }
+  .modal-body {
+    overflow-y: auto;
+    flex: 1;
+  }
+  .saved-empty {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--ink-4);
+  }
+  .saved-empty svg {
+    width: 28px; height: 28px;
+    margin: 0 auto 0.75rem;
+    color: var(--ink-5);
+  }
+  .saved-empty p { font-size: 0.875rem; line-height: 1.5; }
+  .saved-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.75rem;
+    align-items: start;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--rule-2);
+    transition: background-color 0.15s;
+  }
+  .saved-row:hover { background: var(--surface); }
+  .saved-row .saved-content { min-width: 0; }
+  .saved-row .saved-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-4);
+  }
+  .saved-row .saved-title {
+    font-family: "Fraunces", serif;
+    font-size: 1rem;
+    line-height: 1.3;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+  }
+  .saved-row a.saved-title:hover { color: var(--accent); }
+  .saved-action {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    color: var(--ink-4);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .saved-action:hover { background: var(--surface-3); color: var(--ink); }
+  .saved-action.danger:hover { color: var(--accent); }
+
+  @keyframes shimmer {
+    0% { background-position: -800px 0; }
+    100% { background-position: 800px 0; }
+  }
+  .shimmer {
+    background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+    background-size: 800px 100%;
+    animation: shimmer 1.6s linear infinite;
+    border-radius: 6px;
+  }
+  .skel-row { display: grid; grid-template-columns: 36px 1fr; gap: 1rem; padding: 1.125rem 1.5rem; border-top: 1px solid var(--rule-2); }
+  .skel-row:first-child { border-top: 0; }
+  .skel-num { height: 28px; width: 28px; }
+  .skel-lines { display: flex; flex-direction: column; gap: 0.5rem; }
+  .skel-line { height: 0.625rem; }
+  .skel-line.short { width: 30%; }
+  .skel-line.title { height: 1.125rem; width: 85%; margin-top: 0.25rem; }
+  .skel-line.body { width: 95%; }
+  .skel-aside { display: none; padding: 1.5rem; background: var(--ink); }
+  @media (min-width: 64rem) { .skel-aside { display: block; } }
+  .skel-aside .l1 { height: 0.75rem; width: 7rem; background: rgba(255,255,255,0.1); border-radius: 4px; }
+  .skel-aside .l2 { height: 1.5rem; width: 100%; margin-top: 1.25rem; background: rgba(255,255,255,0.1); border-radius: 4px; }
+  .skel-aside .l3 { height: 5rem; width: 100%; margin-top: 1rem; background: rgba(255,255,255,0.06); border-radius: 4px; }
+
+  .error-state { padding: 2rem 1.5rem; }
+  .error-box {
+    border: 1px solid rgba(201, 74, 50, 0.25);
+    background: var(--accent-soft);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+  }
+  .error-box h3 { font-size: 1.25rem; color: var(--accent-deep); }
+  .error-box p { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.5; color: var(--accent-deep); }
+  .empty-state { padding: 2rem 1.5rem; font-size: 0.875rem; color: var(--ink-4); }
+
+  .footer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.75rem;
+    color: var(--ink-4);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <main>
+    <div class="shell">
+      <header class="head">
+        <div>
+          <span class="eyebrow">Daily global briefing</span>
+          <h1 class="title">Hawi's <em>Daily</em> News</h1>
+        </div>
+        <div class="head-controls">
+          <div class="vibe-chip vibe-quiet" id="vibe-chip" title="Today's vibe — based on headline keywords">
+            <span class="vibe-emoji" id="vibe-emoji">🌐</span>
+            <span class="vibe-label" id="vibe-label">Loading…</span>
+          </div>
+          <div class="stamp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>
+            </svg>
+            <span id="stamp-text">Loading…</span>
+          </div>
+          <button class="saved-btn" id="open-saved" type="button" aria-label="Open saved stories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+            Saved
+            <span class="count" id="saved-count">0</span>
+          </button>
+          <button class="btn" id="refresh" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <div id="hero-slot"></div>
+
+      <div class="body-grid">
+        <aside>
+          <div class="nav-card">
+            <p class="heading">Sections</p>
+            <nav class="nav" aria-label="Briefing categories" id="nav"></nav>
+            <p class="nav-tip">Five high-signal stories per section, refreshed each visit.</p>
+          </div>
+        </aside>
+
+        <section class="center">
+          <div class="center-head">
+            <div>
+              <p class="label-sm">Today's read</p>
+              <h2 id="cat-label">Briefing</h2>
+            </div>
+            <div class="meta">
+              <div><span class="source-count" id="src-count">0</span> source feeds</div>
+              <div>Ranked by recency &amp; significance</div>
+            </div>
+          </div>
+          <div id="center-body"></div>
+        </section>
+
+        <aside class="rail">
+          <div class="progress-card">
+            <p class="heading">Today's progress</p>
+            <div class="progress-stat"><span id="read-count">0</span><span class="total">/<span id="total-count">0</span></span></div>
+            <div class="progress-label" id="progress-label">Stories read across all sections</div>
+            <div class="progress-bar"><div class="progress-bar-fill" id="progress-fill" style="width: 0%"></div></div>
+            <a class="clear-read" id="clear-read" href="#">Clear read history</a>
+          </div>
+          <div class="section-note">
+            <p class="label">Section note</p>
+            <p id="section-note">Loading section.</p>
+          </div>
+          <details class="feed-status" id="feed-status">
+            <summary>
+              <span class="feed-status-summary-label">
+                <span class="dot-mini" id="feed-status-dot"></span>
+                <span id="feed-status-text">Feed status</span>
+              </span>
+              <svg class="feed-status-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="feed-status-list" id="feed-status-list"></div>
+          </details>
+        </aside>
+      </div>
+
+      <p class="footer">Sources cached for 30 minutes. Refresh to pull the latest.</p>
+    </div>
+  </main>
+  <div id="modal-mount"></div>
+
+<script>
+'use strict';
+
+const SOURCES = [
+  // ===== WORLD: international affairs, conflict, diplomacy, cross-border =====
+  { name: "BBC News",          region: "UK",      weight: 1.10, categories: ["world"],                 url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
+  { name: "Al Jazeera",        region: "Qatar",   weight: 1.05, categories: ["world", "politics"],     url: "https://www.aljazeera.com/xml/rss/all.xml" },
+  { name: "France 24",         region: "France",  weight: 1.05, categories: ["world"],                 url: "https://www.france24.com/en/rss" },
+  { name: "Deutsche Welle",    region: "Germany", weight: 1.05, categories: ["world"],                 url: "https://rss.dw.com/rdf/rss-en-world" },
+  { name: "NPR World",         region: "US",      weight: 1.05, categories: ["world"],                 url: "https://feeds.npr.org/1004/rss.xml" },
+  { name: "Guardian World",    region: "UK",      weight: 1.05, categories: ["world"],                 url: "https://www.theguardian.com/world/rss" },
+  { name: "CNN World",         region: "US",      weight: 1.00, categories: ["world"],                 url: "http://rss.cnn.com/rss/edition_world.rss" },
+
+  // ===== POLITICS & CURRENT AFFAIRS: government, elections, policy, civic life =====
+  { name: "Politico",                region: "US",      weight: 1.10, categories: ["politics"],        url: "https://rss.politico.com/politics-news.xml" },
+  { name: "Guardian Politics",       region: "UK",      weight: 1.05, categories: ["politics"],        url: "https://www.theguardian.com/politics/rss" },
+  { name: "BBC Politics",            region: "UK",      weight: 1.10, categories: ["politics"],        url: "https://feeds.bbci.co.uk/news/politics/rss.xml" },
+  { name: "NPR Politics",            region: "US",      weight: 1.05, categories: ["politics"],        url: "https://feeds.npr.org/1014/rss.xml" },
+  { name: "France 24 Europe",        region: "France",  weight: 1.05, categories: ["politics"],        url: "https://www.france24.com/en/europe/rss" },
+  { name: "DW Politics",             region: "Germany", weight: 1.05, categories: ["politics"],        url: "https://rss.dw.com/rdf/rss-en-eu" },
+
+  // ===== BUSINESS: markets, macro, deals — globally =====
+  { name: "BBC Business",      region: "UK",      weight: 1.10, categories: ["business"],              url: "https://feeds.bbci.co.uk/news/business/rss.xml" },
+  { name: "The Economist",     region: "UK",      weight: 1.15, categories: ["business"],              url: "https://www.economist.com/finance-and-economics/rss.xml" },
+  { name: "Nikkei Asia",       region: "Japan",   weight: 1.10, categories: ["business"],              url: "https://asia.nikkei.com/rss/feed/nar" },
+  { name: "Guardian Business", region: "UK",      weight: 1.00, categories: ["business"],              url: "https://www.theguardian.com/uk/business/rss" },
+  { name: "DW Business",       region: "Germany", weight: 1.05, categories: ["business"],              url: "https://rss.dw.com/rdf/rss-en-bus" },
+  { name: "France 24 Economy", region: "France",  weight: 1.05, categories: ["business"],              url: "https://www.france24.com/en/business-tech/rss" },
+
+  // ===== AI & TECH =====
+  { name: "The Verge",             region: "US",      weight: 1.05, categories: ["technology"],        url: "https://www.theverge.com/rss/index.xml" },
+  { name: "MIT Technology Review", region: "US",      weight: 1.15, categories: ["technology"],        url: "https://www.technologyreview.com/feed/" },
+  { name: "Wired",                 region: "US",      weight: 1.05, categories: ["technology"],        url: "https://www.wired.com/feed/rss" },
+  { name: "Ars Technica",          region: "US",      weight: 1.05, categories: ["technology"],        url: "https://feeds.arstechnica.com/arstechnica/index" },
+  { name: "Guardian Tech",         region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://www.theguardian.com/uk/technology/rss" },
+  { name: "BBC Technology",        region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
+
+  // ===== CULTURE: books, film, music, art — globally =====
+  { name: "Guardian Culture",  region: "UK",      weight: 1.05, categories: ["culture"],               url: "https://www.theguardian.com/uk/culture/rss" },
+  { name: "NPR Arts",          region: "US",      weight: 1.05, categories: ["culture"],               url: "https://feeds.npr.org/1008/rss.xml" },
+  { name: "BBC Culture",       region: "UK",      weight: 1.05, categories: ["culture"],               url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml" },
+  { name: "France 24 Culture", region: "France",  weight: 1.05, categories: ["culture"],               url: "https://www.france24.com/en/culture/rss" },
+  { name: "DW Culture",        region: "Germany", weight: 1.05, categories: ["culture"],               url: "https://rss.dw.com/rdf/rss-en-cul" },
+  { name: "Al Jazeera Features", region: "Qatar", weight: 1.05, categories: ["culture"],               url: "https://www.aljazeera.com/xml/rss/all.xml" },
+
+  // ===== SPORTS — globally =====
+  { name: "ESPN",              region: "US",      weight: 1.00, categories: ["sports"],                url: "https://www.espn.com/espn/rss/news" },
+  { name: "BBC Sport",         region: "UK",      weight: 1.10, categories: ["sports"],                url: "https://feeds.bbci.co.uk/sport/rss.xml" },
+  { name: "Guardian Sport",    region: "UK",      weight: 1.05, categories: ["sports"],                url: "https://www.theguardian.com/uk/sport/rss" },
+  { name: "Guardian Football", region: "UK",      weight: 1.05, categories: ["sports"],                url: "https://www.theguardian.com/football/rss" },
+  { name: "France 24 Sport",   region: "France",  weight: 1.05, categories: ["sports"],                url: "https://www.france24.com/en/sport/rss" },
+  { name: "DW Sports",         region: "Germany", weight: 1.05, categories: ["sports"],                url: "https://rss.dw.com/rdf/rss-en-sports" }
+];
+
+const CATEGORIES = [
+  { id: "world",      label: "World",     brief: "Cross-border developments, conflict, diplomacy, and major shifts in global affairs.",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></svg>' },
+  { id: "politics",   label: "Politics & Current Affairs",  brief: "Government, elections, policy, protest, and the public-life stories shaping how societies are governed.",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>' },
+  { id: "business",   label: "Business",  brief: "Markets, macro, deals, and corporate moves from the US, Europe, and Asia.",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>' },
+  { id: "technology", label: "AI & Tech", brief: "Artificial intelligence, platforms, and the technical work reshaping daily life worldwide.",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/></svg>' },
+  { id: "culture",    label: "Culture",   brief: "Books, film, music, art, and the ideas behind them — across continents.",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>' },
+  { id: "sports",     label: "Sports",    brief: "Headlines from football, the Olympics, tennis, basketball, and major leagues worldwide.",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>' }
+];
+
+// Browsers can't read most feeds directly. Netlify fetches each one and serves it
+// from this site instead: see the _redirects file. If that fails, try the feed itself.
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const ROUTES = [(s) => "feeds/" + slug(s.name), (s) => s.url];
+
+const SIG_TERMS = [
+  "election", "summit", "war", "ceasefire", "treaty", "sanction", "ruling", "verdict",
+  "supreme court", "parliament", "congress", "senate", "central bank", "interest rate",
+  "rate cut", "rate hike", "merger", "acquisition", "bankruptcy", "ipo", "earnings",
+  "ai", "openai", "anthropic", "google", "apple", "microsoft", "regulation",
+  "climate", "earthquake", "hurricane", "outbreak", "pandemic",
+  "champions league", "world cup", "olympics", "grand slam"
+];
+
+const CACHE_KEY = "hawi-daily-news-cache-v4";
+const READ_KEY = "hawi-daily-news-read-v1";
+const SAVED_KEY = "hawi-daily-news-saved-v1";
+const CANDIDATES_KEY = "hawi-daily-news-candidates-v1"; // read by eval.html
+const CACHE_TTL_MS = 30 * 60 * 1000;        // after this, refresh in the background
+const CACHE_MAX_MS = 24 * 60 * 60 * 1000;   // after this, don't show old stories at all
+const FEED_TIMEOUT_MS = 10000;              // give up on a feed after this long
+const FIRST_PAINT_MS = 2000;                // with no saved stories, show what has arrived by now
+const PER_CATEGORY = 5;
+
+// Flags by region — used in story meta and feed status panel.
+// Falls back to a globe emoji for unknown regions.
+const REGION_FLAGS = {
+  "UK": "🇬🇧",
+  "US": "🇺🇸",
+  "France": "🇫🇷",
+  "Germany": "🇩🇪",
+  "Qatar": "🇶🇦",
+  "Japan": "🇯🇵",
+  "EU": "🇪🇺",
+  "Global": "🌍"
+};
+function flagFor(region) { return REGION_FLAGS[region] || "🌐"; }
+
+// Vibe-of-the-day: keyword-based scoring across today's headlines.
+// Each headline contributes points toward one or more moods; the highest-scoring
+// mood wins. If nothing scores meaningfully, we default to "Mixed".
+const VIBE_KEYWORDS = {
+  tense: {
+    label: "Tense",
+    emoji: "⚡",
+    sub: "geopolitical edge",
+    words: ["war", "attack", "strike", "missile", "tensions", "threat", "warns", "warn", "crisis", "escalat", "clash", "violence", "fired", "dispute", "standoff", "border", "sanction", "invade", "invasion", "armed", "troops", "military", "unrest", "protest", "riot"]
+  },
+  heavy: {
+    label: "Heavy",
+    emoji: "🌧️",
+    sub: "sober news day",
+    words: ["dies", "killed", "death", "deaths", "dead", "tragedy", "mourning", "victims", "fatal", "shooting", "earthquake", "flood", "wildfire", "disaster", "outbreak", "epidemic", "pandemic", "famine", "drought", "displaced", "refugees", "casualties", "buried", "funeral"]
+  },
+  chaotic: {
+    label: "Chaotic",
+    emoji: "🔄",
+    sub: "lots moving fast",
+    words: ["resign", "resigned", "fired", "ousted", "scandal", "leak", "leaked", "raid", "indict", "indicted", "arrest", "arrested", "investigation", "probe", "charged", "lawsuit", "sued", "collapse", "plunge", "crash", "tumble", "soar", "surge", "shake-up", "shakeup"]
+  },
+  hopeful: {
+    label: "Hopeful",
+    emoji: "🌱",
+    sub: "bright spots",
+    words: ["agreement", "deal", "truce", "ceasefire", "peace", "treaty", "breakthrough", "discover", "discovered", "cure", "vaccine", "milestone", "celebrate", "win", "winner", "wins", "won", "champion", "rescue", "rescued", "saved", "recover", "recovery", "reunit", "reopened", "released"]
+  },
+  quiet: {
+    label: "Quiet",
+    emoji: "📰",
+    sub: "slow news day",
+    words: []
+  }
+};
+function computeVibe(data) {
+  if (!data || !data.categories) return { id: "quiet", ...VIBE_KEYWORDS.quiet };
+  const buckets = { tense: 0, heavy: 0, chaotic: 0, hopeful: 0 };
+  let totalStories = 0;
+  for (const cat of data.categories) {
+    for (const item of cat.items) {
+      totalStories++;
+      const haystack = (item.title + " " + (item.summary || "")).toLowerCase();
+      for (const moodId of Object.keys(buckets)) {
+        for (const word of VIBE_KEYWORDS[moodId].words) {
+          if (haystack.includes(word)) { buckets[moodId]++; break; }
+        }
+      }
+    }
+  }
+  if (totalStories === 0) return { id: "quiet", ...VIBE_KEYWORDS.quiet };
+  // Pick the top mood. If two are close, mark as "Mixed".
+  const sorted = Object.entries(buckets).sort((a, b) => b[1] - a[1]);
+  const [topId, topScore] = sorted[0];
+  const [, secondScore] = sorted[1];
+  // Below ~20% of stories matching anything = Quiet day
+  if (topScore < Math.max(2, totalStories * 0.2)) {
+    return { id: "quiet", ...VIBE_KEYWORDS.quiet };
+  }
+  // Two moods tied closely = Mixed
+  if (topScore - secondScore <= 1 && secondScore >= Math.max(2, totalStories * 0.18)) {
+    return {
+      id: "mixed",
+      label: "Mixed",
+      emoji: "🌀",
+      sub: `${VIBE_KEYWORDS[topId].label.toLowerCase()} & ${VIBE_KEYWORDS[sorted[1][0]].label.toLowerCase()}`
+    };
+  }
+  return { id: topId, ...VIBE_KEYWORDS[topId] };
+}
+
+// Headline of the day: highest-scored item across all categories.
+function pickHeadline(data) {
+  if (!data || !data.categories) return null;
+  let best = null;
+  let bestCat = null;
+  for (const cat of data.categories) {
+    for (const item of cat.items) {
+      const score = item.__score != null ? item.__score : 0;
+      if (!best || score > (best.__score || 0)) { best = item; bestCat = cat; }
+    }
+  }
+  if (!best) return null;
+  return { item: best, category: bestCat };
+}
+
+const state = {
+  status: "loading",
+  errorMsg: null,
+  data: null,
+  selectedCategoryId: "world",
+  selectedItemId: null,
+  readUrls: new Set(),
+  savedItems: [], // { url, title, source, sourceRegion, summary, savedAt, category }
+  modalOpen: false,
+  briefOpen: false // mobile bottom sheet open state for the story preview
+};
+
+function loadReadUrls() {
+  try {
+    const raw = localStorage.getItem(READ_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) { return new Set(); }
+}
+function saveReadUrls() {
+  try { localStorage.setItem(READ_KEY, JSON.stringify(Array.from(state.readUrls))); } catch (e) {}
+}
+function markRead(url) { state.readUrls.add(url); saveReadUrls(); }
+function markUnread(url) { state.readUrls.delete(url); saveReadUrls(); }
+function isRead(url) { return state.readUrls.has(url); }
+
+// === SAVED STORIES ===
+function loadSavedItems() {
+  try {
+    const raw = localStorage.getItem(SAVED_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function persistSavedItems() {
+  try { localStorage.setItem(SAVED_KEY, JSON.stringify(state.savedItems)); } catch (e) {}
+}
+function isSaved(url) { return state.savedItems.some((s) => s.url === url); }
+function toggleSaved(item, categoryLabel) {
+  const idx = state.savedItems.findIndex((s) => s.url === item.url);
+  if (idx >= 0) {
+    state.savedItems.splice(idx, 1);
+  } else {
+    state.savedItems.unshift({
+      url: item.url,
+      title: item.title,
+      source: item.source,
+      sourceRegion: item.sourceRegion,
+      summary: (item.summary || "").slice(0, 240),
+      category: categoryLabel || "",
+      savedAt: new Date().toISOString()
+    });
+  }
+  persistSavedItems();
+}
+
+// Try each route in turn. The whole feed has one time limit.
+async function fetchFeed(source) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), FEED_TIMEOUT_MS);
+  let error = "Failed";
+  for (const route of ROUTES) {
+    try {
+      const res = await fetch(route(source), { signal: ctrl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const items = parseFeed(await res.text(), source);
+      if (items.length === 0) throw new Error("No items");
+      clearTimeout(timer);
+      return { source, items, error: null };
+    } catch (err) {
+      if (ctrl.signal.aborted) { error = "Timed out"; break; }
+      if (error === "Failed") error = err.message;
+    }
+  }
+  clearTimeout(timer);
+  return { source, items: [], error };
+}
+
+function parseFeed(xmlText, source) {
+  const parser = new DOMParser();
+  // Some feeds contain stray control characters, which break the parser.
+  const doc = parser.parseFromString(xmlText.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ""), "text/xml");
+  if (doc.querySelector("parsererror")) return [];
+  let nodes = doc.querySelectorAll("item");
+  let isAtom = false;
+  if (nodes.length === 0) { nodes = doc.querySelectorAll("entry"); isAtom = true; }
+  const items = [];
+  nodes.forEach((node) => {
+    const title = textOf(node, "title");
+    let link = "";
+    if (isAtom) {
+      const linkEl = node.querySelector("link");
+      link = linkEl ? (linkEl.getAttribute("href") || linkEl.textContent || "") : "";
+    } else {
+      link = textOf(node, "link");
+    }
+    const rawSummary = textOf(node, "description") || textOf(node, "summary") || textOf(node, "content") || "";
+    const pub = textOf(node, "pubDate") || textOf(node, "published") || textOf(node, "updated") || "";
+    if (!title || !link) return;
+    items.push({
+      title: cleanText(title),
+      url: link.trim(),
+      summary: cleanSummary(rawSummary),
+      publishedAt: pub && !isNaN(new Date(pub)) ? new Date(pub).toISOString() : null,
+      source: source.name,
+      sourceRegion: source.region,
+      sourceWeight: source.weight,
+      categories: source.categories
+    });
+  });
+  return items;
+}
+function textOf(node, sel) { const el = node.querySelector(sel); return el ? (el.textContent || "").trim() : ""; }
+
+// Convert HTML to plain text while preserving paragraph and sentence breaks.
+// Block-level tags (p, div, br, li, h*) become \n\n; everything else becomes spaces.
+function stripHtmlPreservingBreaks(html) {
+  if (!html) return "";
+  // DOMParser builds the page without running scripts or loading images,
+  // so a bad feed can't run code here.
+  const tmp = new DOMParser().parseFromString(html, "text/html").body;
+  // Remove links/images/figures — they often add noise like "Continue reading..."
+  tmp.querySelectorAll("a, img, figure, script, style").forEach((n) => n.remove());
+  // Replace block elements with newlines
+  tmp.querySelectorAll("p, div, br, li, h1, h2, h3, h4, h5, h6, blockquote").forEach((n) => {
+    n.append(document.createTextNode("\n\n"));
+  });
+  return (tmp.textContent || tmp.innerText || "");
+}
+
+function cleanSummary(html) {
+  let text = stripHtmlPreservingBreaks(html);
+  // Drop common RSS junk phrases
+  text = text.replace(/Continue reading\.{0,3}/gi, "");
+  text = text.replace(/Read more\.{0,3}/gi, "");
+  text = text.replace(/\[…\]|\[\.\.\.\]/g, "");
+  // Collapse runs of spaces/tabs but keep paragraph breaks
+  text = text.replace(/[ \t]+/g, " ");
+  // Normalize newlines (max 2 in a row = paragraph break)
+  text = text.replace(/\n{3,}/g, "\n\n");
+  // Trim each line and remove empty ones at start/end
+  text = text.split("\n").map((l) => l.trim()).join("\n").trim();
+  // Cap at ~1200 chars but cut at a sentence/paragraph boundary if possible
+  const MAX = 1200;
+  if (text.length > MAX) {
+    const cut = text.slice(0, MAX);
+    // Prefer ending at a paragraph break, then a sentence end, then a space
+    const lastPara = cut.lastIndexOf("\n\n");
+    const lastSentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf(".\n"), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+    const lastSpace = cut.lastIndexOf(" ");
+    let end;
+    if (lastPara > MAX * 0.5) end = lastPara;
+    else if (lastSentence > MAX * 0.5) end = lastSentence + 1;
+    else end = lastSpace;
+    text = cut.slice(0, end).trim() + "…";
+  }
+  return text;
+}
+
+function stripHtml(s) { if (!s) return ""; const t = new DOMParser().parseFromString(s, "text/html").body; return t.textContent || t.innerText || ""; }
+function cleanText(s) { return (s || "").replace(/\s+/g, " ").trim(); }
+
+// Match whole words, so "ai" doesn't match "said". Plurals count.
+const SIG_PATTERNS = SIG_TERMS.map((t) => new RegExp("\\b" + t + "(s|es)?\\b"));
+
+function scoreItem(item) {
+  let score = item.sourceWeight || 1;
+  if (item.publishedAt) {
+    const ageHrs = (Date.now() - new Date(item.publishedAt).getTime()) / 3600000;
+    if (!isNaN(ageHrs) && ageHrs >= 0) score += Math.exp(-ageHrs / 18) * 1.5;
+  }
+  const haystack = (item.title + " " + item.summary).toLowerCase();
+  let sigHits = 0;
+  for (const pattern of SIG_PATTERNS) {
+    if (pattern.test(haystack)) sigHits++;
+    if (sigHits >= 3) break;
+  }
+  score += sigHits * 0.25;
+  return score;
+}
+function dedupe(items) {
+  const seen = new Map();
+  for (const item of items) {
+    const key = item.title.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" ").slice(0, 7).join(" ");
+    if (!seen.has(key)) seen.set(key, item);
+    else if (item.__score > seen.get(key).__score) seen.set(key, item);
+  }
+  return Array.from(seen.values());
+}
+// Save a test set for eval.html: the five picks plus 15 other recent stories per
+// section, in random order, so the picks can't be spotted.
+const EVAL_POOL = 20;
+function saveCandidates(pools) {
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const out = {};
+  for (const c of CATEGORIES) {
+    const { picked, rest } = pools[c.id];
+    const recent = rest.filter((it) => it.publishedAt && Date.now() - new Date(it.publishedAt) < 36 * 3600000);
+    const others = shuffle(recent).slice(0, EVAL_POOL - picked.length);
+    out[c.id] = {
+      label: c.label,
+      items: shuffle([...picked.map((it) => ({ it, rule: true })), ...others.map((it) => ({ it, rule: false }))])
+        .map(({ it, rule }) => ({ title: it.title, source: it.source, publishedAt: it.publishedAt, url: it.url, rule }))
+    };
+  }
+  try { localStorage.setItem(CANDIDATES_KEY, JSON.stringify({ savedAt: new Date().toISOString(), sections: out })); } catch (e) {}
+}
+
+function groupByCategory(allItems, forEval) {
+  const buckets = {};
+  const pools = {};
+  CATEGORIES.forEach((c) => (buckets[c.id] = []));
+  for (const item of allItems) {
+    for (const cat of item.categories) {
+      if (buckets[cat]) buckets[cat].push(item);
+    }
+  }
+  for (const id of Object.keys(buckets)) {
+    buckets[id].forEach((it) => (it.__score = scoreItem(it)));
+    buckets[id] = dedupe(buckets[id]);
+    buckets[id].sort((a, b) => b.__score - a.__score);
+    // Diversity pass: take 1 per source until we have PER_CATEGORY,
+    // then fill remaining slots from leftovers (best-scored first).
+    // This guarantees variety across publishers in each category.
+    const picked = [];
+    const usedSources = new Set();
+    const leftovers = [];
+    for (const it of buckets[id]) {
+      if (picked.length >= PER_CATEGORY) { leftovers.push(it); continue; }
+      if (usedSources.has(it.source)) { leftovers.push(it); continue; }
+      picked.push(it);
+      usedSources.add(it.source);
+    }
+    // If we couldn't fill 5 slots from distinct sources (rare — only if very
+    // few feeds responded), fall back to leftovers in score order.
+    for (const it of leftovers) {
+      if (picked.length >= PER_CATEGORY) break;
+      picked.push(it);
+    }
+    const chosen = new Set(picked);
+    pools[id] = { picked, rest: buckets[id].filter((it) => !chosen.has(it)) };
+    buckets[id] = picked.map((it, idx) => ({
+      ...it,
+      id: `${id}-${idx}-${hashStr(it.url)}`,
+      readingTime: estimateReadingTime(it.summary)
+    }));
+  }
+  if (forEval) saveCandidates(pools);
+  return buckets;
+}
+function estimateReadingTime(summary) {
+  const words = (summary || "").split(/\s+/).filter(Boolean).length;
+  const est = Math.max(words * 6, 200);
+  return `${Math.max(2, Math.round(est / 220))} min read`;
+}
+function hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36).slice(0, 6); }
+
+function readCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (!obj || !obj.ts) return null;
+    const age = Date.now() - obj.ts;
+    if (age > CACHE_MAX_MS) return null;
+    // A load where most feeds failed is worth showing, but not worth keeping for 30 minutes.
+    const mostlyWorked = obj.data.sourceCount >= obj.data.totalSources / 2;
+    return { data: obj.data, fresh: age <= CACHE_TTL_MS && mostlyWorked };
+  } catch (e) { return null; }
+}
+function writeCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (e) {} }
+
+// Turn whatever has arrived so far into a briefing.
+function buildBriefing(results, complete) {
+  const allItems = [];
+  let okSources = 0;
+  const feedStatuses = results.map((r) => {
+    const ok = r.items.length > 0;
+    if (ok) { allItems.push(...r.items); okSources++; }
+    return {
+      name: r.source.name,
+      region: r.source.region,
+      categories: r.source.categories,
+      ok,
+      itemCount: r.items.length,
+      error: r.error || null
+    };
+  });
+  if (allItems.length === 0) return null;
+  const buckets = groupByCategory(allItems, complete);
+  return {
+    lastUpdated: new Date().toISOString(),
+    sourceCount: okSources,
+    totalSources: SOURCES.length,
+    hadFeedErrors: okSources < results.length,
+    feedStatuses,
+    categories: CATEGORIES.map((c) => ({ id: c.id, label: c.label, brief: c.brief, items: buckets[c.id] || [] }))
+  };
+}
+
+async function loadBriefing(forceRefresh) {
+  if (state.refreshing) return;
+  state.errorMsg = null;
+
+  // 1. Show the last stories straight away, if there are any from the last day.
+  const cached = readCache();
+  if (cached && !state.data) applyData(cached.data);
+  if (cached && cached.fresh && !forceRefresh) return;
+
+  // 2. Fetch new ones behind them.
+  state.refreshing = true;
+  if (!state.data) state.status = "loading";
+  render();
+
+  const results = [];
+  const fetches = SOURCES.map((s) => fetchFeed(s).then((r) => { results.push(r); }));
+
+  // 3. First visit: don't wait for the slowest feed. Show what has arrived.
+  if (!state.data) {
+    await Promise.race([Promise.all(fetches), new Promise((done) => setTimeout(done, FIRST_PAINT_MS))]);
+    while (results.length < SOURCES.length && !results.some((r) => r.items.length)) {
+      await new Promise((done) => setTimeout(done, 250));
+    }
+    const early = buildBriefing(results, false);
+    if (early && results.length < SOURCES.length) applyData(early);
+  }
+
+  await Promise.all(fetches);
+  const data = buildBriefing(results, true);
+  state.refreshing = false;
+  if (data) {
+    writeCache(data);
+    applyData(data);
+  } else if (state.data) {
+    render(); // nothing answered: keep showing the last stories
+  } else {
+    state.status = "error";
+    state.errorMsg = "No feeds responded. Check your connection and try again in a few minutes.";
+    render();
+  }
+}
+
+function applyData(data) {
+  // Keep the reader's place when new stories replace old ones.
+  const oldCat = state.data ? state.data.categories.find((c) => c.id === state.selectedCategoryId) : null;
+  const reading = oldCat ? oldCat.items.find((i) => i.id === state.selectedItemId) : null;
+  const cat = data.categories.find((c) => c.id === state.selectedCategoryId) || data.categories[0];
+  const same = reading ? cat.items.find((i) => i.url === reading.url) : null;
+  if (state.briefOpen && reading && !same) {
+    // They're reading a story that is about to drop out. Wait until they close it.
+    clearTimeout(state.applyTimer);
+    state.applyTimer = setTimeout(() => applyData(data), 1000);
+    return;
+  }
+  clearTimeout(state.applyTimer);
+  state.data = data;
+  state.status = "ready";
+  state.selectedCategoryId = cat.id;
+  state.selectedItemId = same ? same.id : (cat.items[0] ? cat.items[0].id : null);
+  render();
+}
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const k in attrs) {
+      if (k === "class") node.className = attrs[k];
+      else if (k === "html") node.innerHTML = attrs[k];
+      else if (k.startsWith("on") && typeof attrs[k] === "function") node.addEventListener(k.slice(2), attrs[k]);
+      else node.setAttribute(k, attrs[k]);
+    }
+  }
+  for (const c of children) {
+    if (c == null || c === false) continue;
+    node.append(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+  }
+  return node;
+}
+function svg(html) { const wrap = document.createElement("div"); wrap.innerHTML = html; return wrap.firstElementChild; }
+function checkSvg() { return svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'); }
+function fmtRelative(iso) {
+  if (!iso) return "Recent";
+  const date = new Date(iso);
+  const ageHrs = (Date.now() - date.getTime()) / 3600000;
+  if (ageHrs < 1) return "Just now";
+  if (ageHrs < 24) return `${Math.round(ageHrs)}h ago`;
+  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
+}
+function fmtStamp(iso) {
+  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(iso));
+}
+
+function render() {
+  document.getElementById("stamp-text").textContent = state.data ? fmtStamp(state.data.lastUpdated) : "Loading…";
+  document.getElementById("src-count").textContent = state.data ? String(state.data.sourceCount) : "0";
+
+  const refreshBtn = document.getElementById("refresh");
+  refreshBtn.disabled = !!state.refreshing;
+  refreshBtn.classList.toggle("spinning", !!state.refreshing);
+
+  // Saved button count
+  document.getElementById("saved-count").textContent = String(state.savedItems.length);
+
+  // Vibe chip
+  renderVibe();
+
+  // Hero card
+  renderHero();
+
+  const nav = document.getElementById("nav");
+  nav.innerHTML = "";
+  const cats = state.data ? state.data.categories : CATEGORIES.map((c) => ({ id: c.id, label: c.label, items: [] }));
+  cats.forEach((cat) => {
+    const meta = CATEGORIES.find((c) => c.id === cat.id);
+    const btn = el("button", {
+      type: "button",
+      class: cat.id === state.selectedCategoryId ? "active" : "",
+      onclick: () => {
+        state.selectedCategoryId = cat.id;
+        const c = state.data ? state.data.categories.find((x) => x.id === cat.id) : null;
+        state.selectedItemId = c && c.items[0] ? c.items[0].id : null;
+        // Changing category should dismiss any open brief sheet on mobile.
+        // (No-op on desktop since CSS keeps the brief inline.)
+        state.briefOpen = false;
+        render();
+      }
+    });
+    const ico = el("span", { class: "ico" });
+    ico.innerHTML = meta.icon;
+    btn.append(ico, el("span", { class: "name" }, cat.label), el("span", { class: "count" }, String(cat.items.length)));
+    nav.append(btn);
+  });
+
+  const center = document.getElementById("center-body");
+  center.innerHTML = "";
+  const catLabel = document.getElementById("cat-label");
+
+  if (state.status === "loading") {
+    catLabel.textContent = "Loading…";
+    center.append(renderSkeleton());
+  } else if (state.status === "error") {
+    catLabel.textContent = "Briefing unavailable";
+    center.append(
+      el("div", { class: "error-state" },
+        el("div", { class: "error-box" },
+          el("h3", null, "Briefing unavailable"),
+          el("p", null, state.errorMsg || "The briefing could not be loaded.")
+        )
+      )
+    );
+  } else {
+    const cat = state.data.categories.find((c) => c.id === state.selectedCategoryId) || state.data.categories[0];
+    catLabel.textContent = cat.label;
+    center.append(renderStories(cat));
+  }
+
+  if (state.data) {
+    const cat = state.data.categories.find((c) => c.id === state.selectedCategoryId) || state.data.categories[0];
+    document.getElementById("section-note").textContent = cat.brief;
+  }
+
+  renderFeedStatus();
+  renderProgress();
+  renderModal();
+
+  // Body scroll lock: locked if either the saved modal is open, or the brief
+  // sheet is open AND we're on a mobile viewport. The renderModal function
+  // already handles its own lock logic, so we only need to handle the
+  // brief-sheet-on-mobile case here.
+  // Note: `renderModal` sets overflow to "" when the modal is closed, which
+  // would unlock the body even if briefOpen is true. So we re-apply after.
+  const isMobile = window.matchMedia("(max-width: 63.99rem)").matches;
+  if (state.briefOpen && isMobile && !state.modalOpen) {
+    document.body.style.overflow = "hidden";
+  } else if (!state.modalOpen && !(state.briefOpen && isMobile)) {
+    document.body.style.overflow = "";
+  }
+}
+
+function renderVibe() {
+  const chip = document.getElementById("vibe-chip");
+  const emoji = document.getElementById("vibe-emoji");
+  const label = document.getElementById("vibe-label");
+  if (!state.data || state.status !== "ready") {
+    chip.className = "vibe-chip vibe-quiet";
+    emoji.textContent = "🌐";
+    label.textContent = state.status === "loading" ? "Reading vibes…" : "—";
+    chip.title = "Today's vibe — based on headline keywords";
+    return;
+  }
+  const vibe = computeVibe(state.data);
+  chip.className = "vibe-chip vibe-" + vibe.id;
+  emoji.textContent = vibe.emoji;
+  label.textContent = vibe.label;
+  chip.title = `Vibe of the day: ${vibe.label}${vibe.sub ? " — " + vibe.sub : ""}`;
+}
+
+function renderHero() {
+  const slot = document.getElementById("hero-slot");
+  slot.innerHTML = "";
+  if (!state.data || state.status !== "ready") return;
+  const top = pickHeadline(state.data);
+  if (!top) return;
+  const { item, category } = top;
+  const card = el("button", {
+    type: "button",
+    class: "hero",
+    "aria-label": "Top story: " + item.title,
+    onclick: () => {
+      state.selectedCategoryId = category.id;
+      state.selectedItemId = item.id;
+      state.briefOpen = true;
+      render();
+      // Scroll to the center panel
+      const center = document.querySelector(".center");
+      if (center) center.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+  const content = el("div", { class: "hero-content" });
+  const eyebrow = el("span", { class: "hero-eyebrow" });
+  eyebrow.append(el("span", { class: "star" }), "Top story today");
+  content.append(eyebrow);
+  content.append(el("h2", { class: "hero-title" }, item.title));
+  if (item.summary) {
+    // Just first paragraph
+    const firstPara = item.summary.split(/\n\s*\n/)[0] || item.summary;
+    content.append(el("div", { class: "hero-summary" }, firstPara));
+  }
+  const meta = el("div", { class: "hero-meta" });
+  meta.append(el("span", { class: "hero-cat-pill" }, category.label));
+  meta.append(el("span", { class: "dot" }));
+  meta.append(el("span", null, flagFor(item.sourceRegion) + " " + item.source));
+  meta.append(el("span", { class: "dot" }));
+  meta.append(el("span", null, fmtRelative(item.publishedAt)));
+  content.append(meta);
+  card.append(content);
+  slot.append(card);
+}
+
+function renderModal() {
+  const mount = document.getElementById("modal-mount");
+  mount.innerHTML = "";
+  if (!state.modalOpen) {
+    document.body.style.overflow = "";
+    return;
+  }
+  document.body.style.overflow = "hidden";
+  const backdrop = el("div", {
+    class: "modal-backdrop",
+    onclick: (e) => { if (e.target === backdrop) closeSavedModal(); }
+  });
+  const modal = el("div", { class: "modal", role: "dialog", "aria-label": "Saved stories" });
+  const head = el("div", { class: "modal-head" });
+  const headLeft = el("div");
+  headLeft.append(el("h2", null, "Saved for later"));
+  const sub = el("div", { class: "modal-sub" });
+  if (state.savedItems.length === 0) sub.textContent = "Bookmark stories you want to come back to";
+  else if (state.savedItems.length === 1) sub.textContent = "1 story saved";
+  else sub.textContent = `${state.savedItems.length} stories saved`;
+  headLeft.append(sub);
+  head.append(headLeft);
+  const closeBtn = el("button", {
+    type: "button",
+    class: "modal-close",
+    "aria-label": "Close",
+    onclick: closeSavedModal
+  });
+  closeBtn.append(svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'));
+  head.append(closeBtn);
+  modal.append(head);
+
+  const body = el("div", { class: "modal-body" });
+  if (state.savedItems.length === 0) {
+    const empty = el("div", { class: "saved-empty" });
+    empty.append(svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'));
+    empty.append(el("p", null, "Nothing saved yet. Tap the bookmark icon on any story to save it for later."));
+    body.append(empty);
+  } else {
+    state.savedItems.forEach((s) => {
+      const row = el("div", { class: "saved-row" });
+      const content = el("div", { class: "saved-content" });
+      const meta = el("div", { class: "saved-meta" });
+      if (s.category) { meta.append(el("span", null, s.category)); meta.append(el("span", null, "·")); }
+      meta.append(el("span", null, flagFor(s.sourceRegion) + " " + s.source));
+      meta.append(el("span", null, "·"));
+      meta.append(el("span", null, fmtRelative(s.savedAt)));
+      content.append(meta);
+      const link = el("a", {
+        href: s.url, target: "_blank", rel: "noreferrer",
+        class: "saved-title",
+        onclick: () => { markRead(s.url); }
+      }, s.title);
+      content.append(link);
+      row.append(content);
+
+      const openBtn = el("a", {
+        href: s.url, target: "_blank", rel: "noreferrer",
+        class: "saved-action",
+        "aria-label": "Open " + s.title,
+        title: "Open in new tab",
+        onclick: () => { markRead(s.url); }
+      });
+      openBtn.append(svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'));
+      row.append(openBtn);
+
+      const removeBtn = el("button", {
+        type: "button",
+        class: "saved-action danger",
+        "aria-label": "Remove " + s.title,
+        title: "Remove from saved",
+        onclick: () => {
+          state.savedItems = state.savedItems.filter((x) => x.url !== s.url);
+          persistSavedItems();
+          render();
+        }
+      });
+      removeBtn.append(svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'));
+      row.append(removeBtn);
+
+      body.append(row);
+    });
+  }
+  modal.append(body);
+  backdrop.append(modal);
+  mount.append(backdrop);
+}
+
+function openSavedModal() { state.modalOpen = true; render(); }
+function closeSavedModal() { state.modalOpen = false; render(); }
+
+function renderFeedStatus() {
+  const dot = document.getElementById("feed-status-dot");
+  const text = document.getElementById("feed-status-text");
+  const list = document.getElementById("feed-status-list");
+
+  if (state.status === "loading" || !state.data || !state.data.feedStatuses) {
+    dot.className = "dot-mini loading";
+    text.textContent = state.status === "loading" ? "Checking feeds…" : "Feed status";
+    list.innerHTML = "";
+    return;
+  }
+
+  const statuses = state.data.feedStatuses;
+  const ok = statuses.filter((s) => s.ok).length;
+  const total = statuses.length;
+  const failed = total - ok;
+
+  if (failed === 0) { dot.className = "dot-mini"; text.textContent = `All ${total} feeds responded`; }
+  else if (ok === 0) { dot.className = "dot-mini error"; text.textContent = `No feeds responded`; }
+  else { dot.className = "dot-mini warn"; text.textContent = `${ok}/${total} feeds responded`; }
+
+  // Group by category for readability
+  list.innerHTML = "";
+  const order = ["world", "politics", "business", "technology", "culture", "sports"];
+  const labels = {};
+  CATEGORIES.forEach((c) => { labels[c.id] = c.label; });
+  const seen = new Set();
+
+  for (const catId of order) {
+    const inGroup = statuses.filter((s) => s.categories.includes(catId) && !seen.has(s.name));
+    if (inGroup.length === 0) continue;
+    list.append(el("div", { class: "feed-status-group" }, labels[catId]));
+    // Sort: failures first, then by name
+    inGroup.sort((a, b) => {
+      if (a.ok !== b.ok) return a.ok ? 1 : -1;
+      return a.name.localeCompare(b.name);
+    });
+    inGroup.forEach((s) => {
+      seen.add(s.name);
+      const row = el("div", { class: "feed-status-row" + (s.ok ? "" : " fail") });
+      const icon = el("span", { class: "icon " + (s.ok ? "ok" : "fail") });
+      icon.append(s.ok
+        ? svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>')
+        : svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>')
+      );
+      const name = el("span", { class: "feed-name" }, flagFor(s.region) + " " + s.name);
+      const detail = el("span", { class: "feed-detail" },
+        s.ok ? `${s.itemCount} item${s.itemCount === 1 ? "" : "s"}` : (s.error || "Failed")
+      );
+      row.append(icon, name, detail);
+      list.append(row);
+    });
+  }
+}
+
+function renderProgress() {
+  let total = 0, read = 0;
+  if (state.data) {
+    state.data.categories.forEach((c) => {
+      c.items.forEach((it) => { total++; if (isRead(it.url)) read++; });
+    });
+  }
+  document.getElementById("read-count").textContent = String(read);
+  document.getElementById("total-count").textContent = String(total);
+  const pct = total > 0 ? Math.round((read / total) * 100) : 0;
+  document.getElementById("progress-fill").style.width = pct + "%";
+  const label = document.getElementById("progress-label");
+  if (total === 0) label.textContent = "No stories loaded yet";
+  else if (read === 0) label.textContent = "Nothing read yet today";
+  else if (read === total) label.textContent = "You're all caught up";
+  else label.textContent = `${pct}% through today's briefing`;
+}
+
+function renderSkeleton() {
+  const wrap = el("div", { class: "stories-wrap" });
+  const stories = el("div", { class: "stories" });
+  for (let i = 0; i < 5; i++) {
+    stories.append(
+      el("div", { class: "skel-row" },
+        el("div", { class: "skel-num shimmer" }),
+        el("div", { class: "skel-lines" },
+          el("div", { class: "skel-line short shimmer" }),
+          el("div", { class: "skel-line title shimmer" }),
+          el("div", { class: "skel-line body shimmer" })
+        )
+      )
+    );
+  }
+  const aside = el("div", { class: "skel-aside" },
+    el("div", { class: "l1" }), el("div", { class: "l2" }), el("div", { class: "l3" })
+  );
+  wrap.append(stories, aside);
+  return wrap;
+}
+
+function renderStories(cat) {
+  const wrap = el("div", { class: "stories-wrap" });
+  const stories = el("div", { class: "stories" });
+
+  if (!cat.items.length) {
+    stories.append(el("div", { class: "empty-state" }, "No stories were returned for this category."));
+    wrap.append(stories);
+    return wrap;
+  }
+
+  cat.items.forEach((item, idx) => {
+    const isSelected = item.id === state.selectedItemId;
+    const read = isRead(item.url);
+    const saved = isSaved(item.url);
+    const rowWrap = el("div", { class: "story-row-wrap", style: "position: relative;" });
+    const btn = el("button", {
+      type: "button",
+      class: "story" + (isSelected ? " selected" : "") + (read ? " read" : ""),
+      onclick: () => {
+        state.selectedItemId = item.id;
+        // On mobile, opening the brief is the whole point of tapping a story.
+        // On desktop the brief is always visible in the side panel, so the
+        // open flag is harmless there (the CSS overrides it via media query).
+        state.briefOpen = true;
+        render();
+      }
+    });
+    btn.append(
+      el("span", { class: "story-num" }, String(idx + 1)),
+      el("span", null,
+        renderStoryMeta(item, read),
+        el("span", { class: "story-title" }, item.title),
+        el("span", { class: "story-summary" }, (item.summary || "").split(/\n\s*\n/)[0])
+      )
+    );
+    rowWrap.append(btn);
+    const bookmark = el("button", {
+      type: "button",
+      class: "bookmark-btn" + (saved ? " is-saved" : ""),
+      "aria-label": saved ? "Remove from saved" : "Save for later",
+      title: saved ? "Saved · click to remove" : "Save for later",
+      onclick: (e) => {
+        e.stopPropagation();
+        toggleSaved(item, cat.label);
+        render();
+      }
+    });
+    bookmark.append(saved
+      ? svg('<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>')
+      : svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>')
+    );
+    rowWrap.append(bookmark);
+    stories.append(rowWrap);
+  });
+
+  // Backdrop — only visible on mobile when sheet is open.
+  // Tapping it closes the sheet.
+  const backdrop = el("div", {
+    class: "brief-backdrop" + (state.briefOpen ? " is-open" : ""),
+    onclick: () => { state.briefOpen = false; render(); }
+  });
+
+  const selected = cat.items.find((i) => i.id === state.selectedItemId) || cat.items[0];
+  const briefPanel = el("aside", {
+    class: "brief" + (state.briefOpen ? " is-open" : ""),
+    "aria-hidden": state.briefOpen ? "false" : "true"
+  });
+
+  // Close button (mobile only — hidden on desktop via CSS)
+  const closeBtn = el("button", {
+    type: "button",
+    class: "brief-close",
+    "aria-label": "Close preview",
+    onclick: () => { state.briefOpen = false; render(); }
+  });
+  closeBtn.append(svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'));
+  briefPanel.append(closeBtn);
+
+  briefPanel.append(el("p", { class: "label" }, "Story preview"));
+  if (selected) {
+    const article = el("article", { class: "brief-article" });
+    article.append(el("h3", null, selected.title));
+    const summaryText = selected.summary || "Open the source for the full story.";
+    const paras = summaryText.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    if (paras.length === 0) paras.push(summaryText);
+    paras.forEach((para, idx) => {
+      article.append(el("p", { class: "body" + (idx === 0 ? " body-first" : "") }, para));
+    });
+    const tags = el("div", { class: "tags" });
+    tags.append(el("span", null, selected.readingTime));
+    tags.append(el("span", null, flagFor(selected.sourceRegion) + " " + selected.source));
+    if (isRead(selected.url)) tags.append(el("span", null, "✓ Read"));
+    if (isSaved(selected.url)) tags.append(el("span", null, "🔖 Saved"));
+    article.append(tags);
+
+    const actions = el("div", { class: "actions" });
+    const readSrc = el("a", {
+      href: selected.url, target: "_blank", rel: "noreferrer",
+      class: "read-source",
+      onclick: () => { markRead(selected.url); setTimeout(render, 50); }
+    });
+    readSrc.append("Read source", svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>'));
+    actions.append(readSrc);
+
+    const wasRead = isRead(selected.url);
+    const markBtn = el("button", {
+      type: "button",
+      class: "mark-read" + (wasRead ? " is-read" : ""),
+      onclick: () => {
+        if (isRead(selected.url)) markUnread(selected.url);
+        else markRead(selected.url);
+        render();
+      }
+    });
+    markBtn.append(checkSvg(), wasRead ? "Read" : "Mark as read");
+    actions.append(markBtn);
+
+    const wasSaved = isSaved(selected.url);
+    const saveBtn = el("button", {
+      type: "button",
+      class: "save-action" + (wasSaved ? " is-saved" : ""),
+      onclick: () => { toggleSaved(selected, cat.label); render(); }
+    });
+    saveBtn.append(
+      svg(wasSaved
+        ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'
+      ),
+      wasSaved ? "Saved" : "Save"
+    );
+    actions.append(saveBtn);
+    article.append(actions);
+
+    briefPanel.append(article);
+  } else {
+    briefPanel.append(el("p", { class: "body" }, "Select a story to see the fuller summary and source link."));
+  }
+
+  // Attach swipe-down-to-dismiss handlers
+  attachSwipeDismiss(briefPanel);
+
+  wrap.append(stories, backdrop, briefPanel);
+  return wrap;
+}
+
+// Touch-driven swipe-down to close the brief sheet on mobile.
+// Only fires when user starts dragging from the top portion of the sheet
+// (avoids interfering with scrolling content inside the sheet).
+function attachSwipeDismiss(briefPanel) {
+  let startY = null;
+  let startScrollTop = 0;
+  let dragging = false;
+  briefPanel.addEventListener("touchstart", (e) => {
+    if (window.innerWidth >= 1024) return; // desktop — skip
+    if (!state.briefOpen) return;
+    startY = e.touches[0].clientY;
+    startScrollTop = briefPanel.scrollTop;
+    dragging = false;
+  }, { passive: true });
+  briefPanel.addEventListener("touchmove", (e) => {
+    if (window.innerWidth >= 1024) return;
+    if (startY === null) return;
+    const dy = e.touches[0].clientY - startY;
+    // Only treat as a dismiss-drag if user is at top of scroll AND pulling down
+    if (startScrollTop <= 0 && dy > 0) {
+      dragging = true;
+      const damped = Math.min(dy * 0.6, 240);
+      briefPanel.style.transform = `translateY(${damped}px)`;
+      briefPanel.style.transition = "none";
+    }
+  }, { passive: true });
+  briefPanel.addEventListener("touchend", () => {
+    if (window.innerWidth >= 1024) return;
+    if (!dragging) { startY = null; return; }
+    const transformVal = briefPanel.style.transform || "";
+    const match = transformVal.match(/translateY\((-?\d+(?:\.\d+)?)px\)/);
+    const dragged = match ? parseFloat(match[1]) : 0;
+    briefPanel.style.transform = "";
+    briefPanel.style.transition = "";
+    // If dragged more than ~80px, dismiss
+    if (dragged > 80) {
+      state.briefOpen = false;
+      render();
+    }
+    startY = null;
+    dragging = false;
+  });
+}
+
+function renderStoryMeta(item, read) {
+  const meta = el("span", { class: "story-meta" });
+  if (read) {
+    const pill = el("span", { class: "read-pill" });
+    pill.append(checkSvg(), "Read");
+    meta.append(pill);
+  }
+  meta.append(el("span", null, flagFor(item.sourceRegion) + " " + item.source));
+  meta.append(el("span", { class: "dot" }));
+  meta.append(el("span", null, fmtRelative(item.publishedAt)));
+  return meta;
+}
+
+state.readUrls = loadReadUrls();
+state.savedItems = loadSavedItems();
+
+// Register service worker for offline app shell.
+// The SW only caches the static app files (HTML/CSS/JS/fonts), not news content.
+// News fetches always go to the network so you get fresh stories on each open.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch((err) => {
+      console.warn("Service worker registration failed:", err);
+    });
+  });
+}
+
+document.getElementById("refresh").addEventListener("click", () => {
+  loadBriefing(true);
+});
+
+document.getElementById("clear-read").addEventListener("click", (e) => {
+  e.preventDefault();
+  if (state.readUrls.size === 0) return;
+  if (confirm(`Clear read history for ${state.readUrls.size} stor${state.readUrls.size === 1 ? "y" : "ies"}?`)) {
+    state.readUrls = new Set();
+    saveReadUrls();
+    render();
+  }
+});
+
+document.getElementById("open-saved").addEventListener("click", openSavedModal);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (state.modalOpen) { closeSavedModal(); return; }
+  if (state.briefOpen) { state.briefOpen = false; render(); }
+});
+
+// Re-render on resize so the body-scroll-lock state matches the current
+// viewport. Throttled to once per animation frame.
+let resizeRaf = null;
+window.addEventListener("resize", () => {
+  if (resizeRaf) return;
+  resizeRaf = requestAnimationFrame(() => {
+    resizeRaf = null;
+    render();
+  });
+});
+
+loadBriefing(false);
+</script>
+</body>
+</html>
