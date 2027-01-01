@@ -175,7 +175,7 @@
   }
   @media (min-width: 64rem) {
     .body-grid {
-      grid-template-columns: 240px minmax(0, 1fr) 320px;
+      grid-template-columns: 240px minmax(0, 1fr);
       gap: 1.75rem;
     }
   }
@@ -220,21 +220,16 @@
   }
   .nav .ico svg { width: 14px; height: 14px; }
   .nav .name { font-size: 0.875rem; font-weight: 500; letter-spacing: -0.01em; }
-  .nav .count {
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-4);
-    font-weight: 500;
-  }
-  .nav button.active .count { color: rgba(255, 255, 255, 0.6); }
-
-  .nav-tip {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.8125rem;
-    line-height: 1.55;
-    color: var(--ink-3);
+  /* Phones and tablets: one slim row, so the stories come first. */
+  @media (max-width: 63.99rem) {
+    .body-grid { gap: 1rem; }
+    .body-grid > * { min-width: 0; }
+    .nav-card { padding: 0; background: none; border: 0; box-shadow: none; }
+    .nav-card .heading { display: none; }
+    .nav { flex-direction: row; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding: 4px; margin: -4px; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav button { display: block; flex-shrink: 0; min-height: 44px; padding: 0 1rem; border-radius: 9999px; background: var(--surface); border: 1px solid var(--rule); white-space: nowrap; }
+    .nav .ico { display: none; }
   }
 
   .center {
@@ -267,21 +262,9 @@
     line-height: 1.1;
     color: var(--ink);
   }
-  .center-head .meta {
-    font-size: 0.8125rem;
-    color: var(--ink-4);
-    text-align: left;
-  }
-  @media (min-width: 40rem) { .center-head .meta { text-align: right; } }
-  .center-head .source-count {
-    font-weight: 600;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-
   .stories-wrap { display: grid; }
   @media (min-width: 64rem) {
-    .stories-wrap { grid-template-columns: minmax(0, 1fr) 280px; }
+    .stories-wrap { grid-template-columns: minmax(0, 1fr) 380px; }
   }
   .stories { display: flex; flex-direction: column; }
 
@@ -552,80 +535,14 @@
   .mark-read.is-read:hover { background: #5a7a5d; }
   .mark-read svg { width: 13px; height: 13px; }
 
-  .rail { display: flex; flex-direction: column; gap: 1rem; }
-  .progress-card {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-lg);
-    padding: 1.25rem;
-    box-shadow: var(--shadow-sm);
-  }
-  .progress-card .heading {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-4);
-    margin-bottom: 0.5rem;
-  }
-  .progress-stat {
-    font-family: "Fraunces", serif;
-    font-size: 2.25rem;
-    line-height: 1;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-  }
-  .progress-stat .total {
-    color: var(--ink-4);
-    font-size: 1.25rem;
-  }
-  .progress-label {
-    margin-top: 0.375rem;
-    font-size: 0.8125rem;
+  .caught-up {
+    padding: 1.75rem 1.5rem;
+    border-top: 1px solid var(--rule-2);
+    text-align: center;
+    font-size: 0.875rem;
     color: var(--ink-3);
   }
-  .progress-bar {
-    margin-top: 0.875rem;
-    height: 6px;
-    border-radius: 9999px;
-    background: var(--surface-3);
-    overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--read);
-    border-radius: 9999px;
-    transition: width 0.4s ease;
-  }
-  .clear-read {
-    display: inline-block;
-    margin-top: 0.875rem;
-    font-size: 0.75rem;
-    color: var(--ink-4);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .clear-read:hover { color: var(--ink); }
 
-  .section-note {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-lg);
-    padding: 1.25rem;
-    box-shadow: var(--shadow-sm);
-  }
-  .section-note .label {
-    font-size: 0.6875rem; font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-4);
-    margin-bottom: 0.5rem;
-  }
-  .section-note p {
-    font-size: 0.8125rem;
-    line-height: 1.6;
-    color: var(--ink-3);
-  }
   .feed-status {
     background: var(--surface);
     border: 1px solid var(--rule);
@@ -1066,9 +983,13 @@
     padding-top: 1.25rem;
     border-top: 1px solid var(--rule);
     font-size: 0.75rem;
-    color: var(--ink-4);
+    line-height: 1.6;
+    color: var(--ink-3);
     text-align: center;
   }
+  .footer .feed-status { max-width: 26rem; margin: 0 auto 1rem; text-align: left; }
+  .clear-read { display: inline-block; padding: 0.75rem; text-decoration: underline; text-underline-offset: 2px; }
+  .clear-read:hover { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -1114,7 +1035,6 @@
           <div class="nav-card">
             <p class="heading">Sections</p>
             <nav class="nav" aria-label="Briefing categories" id="nav"></nav>
-            <p class="nav-tip">Five high-signal stories per section, refreshed each visit.</p>
           </div>
         </aside>
 
@@ -1124,40 +1044,26 @@
               <p class="label-sm">Today's read</p>
               <h2 id="cat-label">Briefing</h2>
             </div>
-            <div class="meta">
-              <div><span class="source-count" id="src-count">0</span> source feeds</div>
-              <div>Ranked by recency &amp; significance</div>
-            </div>
           </div>
           <div id="center-body"></div>
         </section>
-
-        <aside class="rail">
-          <div class="progress-card">
-            <p class="heading">Today's progress</p>
-            <div class="progress-stat"><span id="read-count">0</span><span class="total">/<span id="total-count">0</span></span></div>
-            <div class="progress-label" id="progress-label">Stories read across all sections</div>
-            <div class="progress-bar"><div class="progress-bar-fill" id="progress-fill" style="width: 0%"></div></div>
-            <a class="clear-read" id="clear-read" href="#">Clear read history</a>
-          </div>
-          <div class="section-note">
-            <p class="label">Section note</p>
-            <p id="section-note">Loading section.</p>
-          </div>
-          <details class="feed-status" id="feed-status">
-            <summary>
-              <span class="feed-status-summary-label">
-                <span class="dot-mini" id="feed-status-dot"></span>
-                <span id="feed-status-text">Feed status</span>
-              </span>
-              <svg class="feed-status-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="feed-status-list" id="feed-status-list"></div>
-          </details>
-        </aside>
       </div>
 
-      <p class="footer">Sources cached for 30 minutes. Refresh to pull the latest.</p>
+      <footer class="footer">
+        <details class="feed-status" id="feed-status">
+          <summary>
+            <span class="feed-status-summary-label">
+              <span class="dot-mini" id="feed-status-dot"></span>
+              <span id="feed-status-text">Feed status</span>
+            </span>
+            <svg class="feed-status-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="feed-status-list" id="feed-status-list"></div>
+        </details>
+        <p id="section-note"></p>
+        <p>Ranked by recency &amp; significance. Sources cached for 30 minutes. Refresh to pull the latest.</p>
+        <a class="clear-read" id="clear-read" href="#">Clear read history</a>
+      </footer>
     </div>
   </main>
   <div id="modal-mount"></div>
@@ -1827,7 +1733,7 @@ function applyData(data) {
   state.data = data;
   state.status = "ready";
   state.selectedCategoryId = cat.id;
-  state.selectedItemId = same ? same.id : (cat.items[0] ? cat.items[0].id : null);
+  state.selectedItemId = same ? same.id : firstItemId(cat, data);
   render();
 }
 
@@ -1863,7 +1769,6 @@ function fmtStamp(iso) {
 
 function render() {
   document.getElementById("stamp-text").textContent = state.data ? fmtStamp(state.data.lastUpdated) : "Loading…";
-  document.getElementById("src-count").textContent = state.data ? String(state.data.sourceCount) : "0";
 
   const refreshBtn = document.getElementById("refresh");
   refreshBtn.disabled = !!state.refreshing;
@@ -1879,6 +1784,7 @@ function render() {
   renderHero();
 
   const nav = document.getElementById("nav");
+  const navScroll = nav.scrollLeft;
   nav.innerHTML = "";
   const cats = state.data ? state.data.categories : CATEGORIES.map((c) => ({ id: c.id, label: c.label, items: [] }));
   cats.forEach((cat) => {
@@ -1889,7 +1795,7 @@ function render() {
       onclick: () => {
         state.selectedCategoryId = cat.id;
         const c = state.data ? state.data.categories.find((x) => x.id === cat.id) : null;
-        state.selectedItemId = c && c.items[0] ? c.items[0].id : null;
+        state.selectedItemId = c ? firstItemId(c, state.data) : null;
         // Changing category should dismiss any open brief sheet on mobile.
         // (No-op on desktop since CSS keeps the brief inline.)
         state.briefOpen = false;
@@ -1898,9 +1804,16 @@ function render() {
     });
     const ico = el("span", { class: "ico" });
     ico.innerHTML = meta.icon;
-    btn.append(ico, el("span", { class: "name" }, cat.label), el("span", { class: "count" }, String(cat.items.length)));
+    btn.append(ico, el("span", { class: "name" }, cat.label));
     nav.append(btn);
   });
+  // On phones the sections scroll sideways. Keep the chosen one in view.
+  nav.scrollLeft = navScroll;
+  const active = nav.querySelector(".active");
+  if (active && nav.scrollWidth > nav.clientWidth) {
+    const a = active.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (a.left < n.left || a.right > n.right) nav.scrollLeft += a.left - n.left - 24;
+  }
 
   const center = document.getElementById("center-body");
   center.innerHTML = "";
@@ -1927,11 +1840,10 @@ function render() {
 
   if (state.data) {
     const cat = state.data.categories.find((c) => c.id === state.selectedCategoryId) || state.data.categories[0];
-    document.getElementById("section-note").textContent = cat.brief;
+    document.getElementById("section-note").textContent = cat.label + ": " + cat.brief;
   }
 
   renderFeedStatus();
-  renderProgress();
   renderModal();
 
   // Body scroll lock: locked if either the saved modal is open, or the brief
@@ -1966,6 +1878,15 @@ function renderVibe() {
   chip.title = `Vibe of the day: ${vibe.label}${vibe.sub ? " — " + vibe.sub : ""}`;
 }
 
+// The top story has its own card, so the section's list leaves it out.
+function listItems(cat, data) {
+  const top = pickHeadline(data);
+  return cat.items.filter((i) => !top || i !== top.item);
+}
+function firstItemId(cat, data) {
+  const first = listItems(cat, data)[0] || cat.items[0];
+  return first ? first.id : null;
+}
 function renderHero() {
   const slot = document.getElementById("hero-slot");
   slot.innerHTML = "";
@@ -2003,6 +1924,8 @@ function renderHero() {
   meta.append(el("span", null, flagFor(item.sourceRegion) + " " + item.source));
   meta.append(el("span", { class: "dot" }));
   meta.append(el("span", null, fmtRelative(item.publishedAt)));
+  const angles = (item.angles || []).length;
+  if (angles) meta.append(el("span", { class: "dot" }), el("span", null, "+" + angles + (angles === 1 ? " angle" : " angles")));
   content.append(meta);
   card.append(content);
   slot.append(card);
@@ -2154,24 +2077,6 @@ function renderFeedStatus() {
   }
 }
 
-function renderProgress() {
-  let total = 0, read = 0;
-  if (state.data) {
-    state.data.categories.forEach((c) => {
-      c.items.forEach((it) => { total++; if (isRead(it.url)) read++; });
-    });
-  }
-  document.getElementById("read-count").textContent = String(read);
-  document.getElementById("total-count").textContent = String(total);
-  const pct = total > 0 ? Math.round((read / total) * 100) : 0;
-  document.getElementById("progress-fill").style.width = pct + "%";
-  const label = document.getElementById("progress-label");
-  if (total === 0) label.textContent = "No stories loaded yet";
-  else if (read === 0) label.textContent = "Nothing read yet today";
-  else if (read === total) label.textContent = "You're all caught up";
-  else label.textContent = `${pct}% through today's briefing`;
-}
-
 function renderSkeleton() {
   const wrap = el("div", { class: "stories-wrap" });
   const stories = el("div", { class: "stories" });
@@ -2204,7 +2109,8 @@ function renderStories(cat) {
     return wrap;
   }
 
-  cat.items.forEach((item, idx) => {
+  const list = listItems(cat, state.data);
+  list.forEach((item) => {
     const isSelected = item.id === state.selectedItemId;
     const read = isRead(item.url);
     const saved = isSaved(item.url);
@@ -2222,7 +2128,7 @@ function renderStories(cat) {
       }
     });
     btn.append(
-      el("span", { class: "story-num" }, String(idx + 1)),
+      el("span", { class: "story-num" }, String(cat.items.indexOf(item) + 1)),
       el("span", null,
         renderStoryMeta(item, read),
         el("span", { class: "story-title" }, item.title),
@@ -2249,6 +2155,9 @@ function renderStories(cat) {
     stories.append(rowWrap);
   });
 
+  stories.append(el("p", { class: "caught-up" },
+    list.length ? `That's ${cat.label}. You're caught up.` : `The top story is the only one in ${cat.label} today.`));
+
   // Backdrop — only visible on mobile when sheet is open.
   // Tapping it closes the sheet.
   const backdrop = el("div", {
@@ -2256,7 +2165,7 @@ function renderStories(cat) {
     onclick: () => { state.briefOpen = false; render(); }
   });
 
-  const selected = cat.items.find((i) => i.id === state.selectedItemId) || cat.items[0];
+  const selected = cat.items.find((i) => i.id === state.selectedItemId) || list[0] || cat.items[0];
   const briefPanel = el("aside", {
     class: "brief" + (state.briefOpen ? " is-open" : ""),
     "aria-hidden": state.briefOpen ? "false" : "true"
