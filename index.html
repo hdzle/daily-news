@@ -1494,8 +1494,8 @@ function stripHtmlPreservingBreaks(html) {
   // DOMParser builds the page without running scripts or loading images,
   // so a bad feed can't run code here.
   const tmp = new DOMParser().parseFromString(html, "text/html").body;
-  // Remove links/images/figures — they often add noise like "Continue reading..."
-  tmp.querySelectorAll("a, img, figure, script, style").forEach((n) => n.remove());
+  // Keep the words inside links: they're often part of a sentence.
+  tmp.querySelectorAll("img, figure, script, style").forEach((n) => n.remove());
   // Replace block elements with newlines
   tmp.querySelectorAll("p, div, br, li, h1, h2, h3, h4, h5, h6, blockquote").forEach((n) => {
     n.append(document.createTextNode("\n\n"));
@@ -1508,6 +1508,7 @@ function cleanSummary(html) {
   // Drop common RSS junk phrases
   text = text.replace(/Continue reading\.{0,3}/gi, "");
   text = text.replace(/Read more\.{0,3}/gi, "");
+  text = text.replace(/^.*(breaking news email|sign up (here|for|to)|newsletter).*$/gim, "");
   text = text.replace(/\[…\]|\[\.\.\.\]/g, "");
   // Collapse runs of spaces/tabs but keep paragraph breaks
   text = text.replace(/[ \t]+/g, " ");
@@ -1539,6 +1540,9 @@ function cleanText(s) { return (s || "").replace(/\s+/g, " ").trim(); }
 const SIG_PATTERNS = SIG_TERMS.map((t) => new RegExp("\\b" + t + "(s|es)?\\b"));
 
 // Stories with no date stay in: Nikkei Asia never gives one.
+// Cartoons aren't news stories, so leave them out.
+const CARTOON = /[–—-] cartoon$|cartoonists on the week/i;
+
 function isTooOld(item) { return !!item.publishedAt && Date.now() - new Date(item.publishedAt) > MAX_AGE_MS; }
 
 function scoreItem(item) {
@@ -1614,7 +1618,7 @@ function groupByCategory(allItems, forEval) {
   const buckets = {};
   const pools = {};
   CATEGORIES.forEach((c) => (buckets[c.id] = []));
-  const recent = allItems.filter((it) => !isTooOld(it));
+  const recent = allItems.filter((it) => !isTooOld(it) && !CARTOON.test(it.title));
   countCountries(recent);
   const shown = []; // everything picked so far, so no story appears twice on the page
   for (const item of recent) {
