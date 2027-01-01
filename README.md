@@ -24,7 +24,7 @@ As an adult I struggle to keep up with all that. I wanted one page with the big 
 
 At first I had lots of sources, but most of the stories still came from the UK and US, which is why no country gets more than two stories in a section now.
 
-This is the first project I'm building in public, so you'll see the mistakes and the changes as well as the finished bits. I built the first version privately and put it on GitHub on 1 January 2027, when I rebuilt it.
+I built the first version in May 2026, used it for a while and then moved on to other things, without ever going back to fix what was wrong with it. I came back to it on New Year's Day 2027, rebuilt it and put it on GitHub. It's the first project I'm building in public, so you'll see the mistakes and the changes as well as the finished bits.
 
 ## How it picks stories
 
