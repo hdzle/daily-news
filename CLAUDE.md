@@ -4,13 +4,14 @@ A calm news page. Five stories in each of six sections, readable in five minutes
 
 ## Files
 
-- `index.html`: the whole app. Feeds are in `SOURCES`, ranking is in `scoreItem` and `groupByCategory`
+- `index.html`: the whole app. Feeds are in `SOURCES`, ranking is in `scoreItem`, `countCountries` and `groupByCategory`. A feed that covers several subjects needs `topics`
 - `_redirects`: one line per feed. Netlify fetches the feed and serves it at `/feeds/<name>`. Every feed in `SOURCES` needs a matching line
 - `eval.html`: a blind test of rules against AI
 - `sw.js`: offline support. Raise `CACHE_VERSION` whenever a page changes. It must never cache `/feeds/`
 
 ## Rules
 
+- Read widely: no more than two stories per country in a section. Don't relax this to fill a gap
 - Plain HTML, CSS and JavaScript. No framework and no build step unless we agree it first
 - Keep it calm: no endless scroll, no notifications, no more than five stories in a section
 - No tracking and no accounts. Reading history stays in the browser

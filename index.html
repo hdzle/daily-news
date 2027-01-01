@@ -1154,14 +1154,25 @@
 <script>
 'use strict';
 
+// A feed that covers several subjects has "topics": a story only goes in a section
+// if the feed's own labels, or its web address, match.
 const SOURCES = [
   // ===== WORLD: international affairs, conflict, diplomacy, cross-border =====
   { name: "BBC News",          region: "UK",      weight: 1.10, categories: ["world"],                 url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
-  { name: "Al Jazeera",        region: "Qatar",   weight: 1.05, categories: ["world", "politics"],     url: "https://www.aljazeera.com/xml/rss/all.xml" },
+  { name: "Al Jazeera",        region: "Qatar",   weight: 1.05, categories: ["world", "politics", "sports"], url: "https://www.aljazeera.com/xml/rss/all.xml",
+    topics: { world: /\.com\/(news|video|features|economy)\//, politics: /\.com\/(news|features)\//, sports: /\.com\/sports?\// } },
   { name: "France 24",         region: "France",  weight: 1.05, categories: ["world"],                 url: "https://www.france24.com/en/rss" },
   { name: "Deutsche Welle",    region: "Germany", weight: 1.05, categories: ["world"],                 url: "https://rss.dw.com/rdf/rss-en-world" },
   { name: "NPR World",         region: "US",      weight: 1.05, categories: ["world"],                 url: "https://feeds.npr.org/1004/rss.xml" },
   { name: "Guardian World",    region: "UK",      weight: 1.05, categories: ["world"],                 url: "https://www.theguardian.com/world/rss" },
+  { name: "DW Top Stories",    region: "Germany", weight: 1.05, categories: ["world"],                 url: "https://rss.dw.com/rdf/rss-en-top" },
+  { name: "Africanews",        region: "Africa",  weight: 1.05, categories: ["world"],                 url: "https://www.africanews.com/feed/rss" },
+  { name: "AllAfrica",         region: "Africa",  weight: 1.00, categories: ["world", "business"],     url: "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
+    topics: { world: /Conflict, Peace|External Relations|International Organi/, business: /Economy, Business/ } },
+  { name: "South China Morning Post", region: "Hong Kong", weight: 1.05, categories: ["world", "business"], url: "https://www.scmp.com/rss/91/feed/",
+    topics: { world: /\/news\/(world|asia|china)\/|\/week-asia\/politics\//, business: /\/(business|economy)\// } },
+  { name: "MercoPress",        region: "Uruguay", weight: 1.05, categories: ["world", "politics", "business", "culture"], url: "https://en.mercopress.com/rss",
+    topics: { world: /International/, politics: /Politics/, business: /Economy|Energy/, culture: /Entertainment/ } },
 
   // ===== POLITICS & CURRENT AFFAIRS: government, elections, policy, civic life =====
   { name: "Politico",                region: "US",      weight: 1.10, categories: ["politics"],        url: "https://rss.politico.com/politics-news.xml" },
@@ -1170,6 +1181,10 @@ const SOURCES = [
   { name: "NPR Politics",            region: "US",      weight: 1.05, categories: ["politics"],        url: "https://feeds.npr.org/1014/rss.xml" },
   { name: "France 24 Europe",        region: "France",  weight: 1.05, categories: ["politics"],        url: "https://www.france24.com/en/europe/rss" },
   { name: "DW Politics",             region: "Germany", weight: 1.05, categories: ["politics"],        url: "https://rss.dw.com/rdf/rss-en-eu" },
+  { name: "The Africa Report",       region: "Africa",  weight: 1.05, categories: ["politics", "business"], url: "https://www.theafricareport.com/feed/",
+    topics: { politics: /Politics/, business: /Business|Economy/ } },
+  { name: "Daily Maverick",          region: "South Africa", weight: 1.05, categories: ["politics", "business", "culture", "sports"], url: "https://www.dailymaverick.co.za/dmrss/",
+    topics: { politics: /Politics|World/, business: /Business Maverick/, culture: /Maverick Life/, sports: /Sport/ } },
 
   // ===== BUSINESS: markets, macro, deals — globally =====
   { name: "BBC Business",      region: "UK",      weight: 1.10, categories: ["business"],              url: "https://feeds.bbci.co.uk/news/business/rss.xml" },
@@ -1186,6 +1201,8 @@ const SOURCES = [
   { name: "Ars Technica",          region: "US",      weight: 1.05, categories: ["technology"],        url: "https://feeds.arstechnica.com/arstechnica/index" },
   { name: "Guardian Tech",         region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://www.theguardian.com/uk/technology/rss" },
   { name: "BBC Technology",        region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
+  { name: "SCMP Tech",             region: "Hong Kong", weight: 1.05, categories: ["technology"],      url: "https://www.scmp.com/rss/36/feed/",
+    topics: { technology: /\.com\/tech\// } },
 
   // ===== CULTURE: books, film, music, art — globally =====
   { name: "Guardian Culture",  region: "UK",      weight: 1.05, categories: ["culture"],               url: "https://www.theguardian.com/uk/culture/rss" },
@@ -1193,7 +1210,6 @@ const SOURCES = [
   { name: "BBC Culture",       region: "UK",      weight: 1.05, categories: ["culture"],               url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml" },
   { name: "France 24 Culture", region: "France",  weight: 1.05, categories: ["culture"],               url: "https://www.france24.com/en/culture/rss" },
   { name: "DW Culture",        region: "Germany", weight: 1.05, categories: ["culture"],               url: "https://rss.dw.com/rdf/rss-en-cul" },
-  { name: "Al Jazeera Features", region: "Qatar", weight: 1.05, categories: ["culture"],               url: "https://www.aljazeera.com/xml/rss/all.xml" },
 
   // ===== SPORTS — globally =====
   { name: "ESPN",              region: "US",      weight: 1.00, categories: ["sports"],                url: "https://www.espn.com/espn/rss/news" },
@@ -1242,6 +1258,11 @@ const CACHE_MAX_MS = 24 * 60 * 60 * 1000;   // after this, don't show old storie
 const FEED_TIMEOUT_MS = 10000;              // give up on a feed after this long
 const FIRST_PAINT_MS = 2000;                // with no saved stories, show what has arrived by now
 const PER_CATEGORY = 5;
+const PER_COUNTRY = 2;                      // most stories one country's outlets can have in a section
+const SAME_STORY_WORDS = 3;                 // headlines sharing this many words are about the same story
+const SAME_TOPIC_WORDS = 2;                 // sharing this many is close enough to avoid in one section
+const BIG_STORY_POINTS = 0.3;               // for each other country covering the story...
+const BIG_STORY_MAX = 4;                    // ...up to this many
 const MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000; // a shorter section is better than old news
 
 // Flags by region — used in story meta and feed status panel.
@@ -1253,6 +1274,10 @@ const REGION_FLAGS = {
   "Germany": "🇩🇪",
   "Qatar": "🇶🇦",
   "Japan": "🇯🇵",
+  "Hong Kong": "🇭🇰",
+  "South Africa": "🇿🇦",
+  "Uruguay": "🇺🇾",
+  "Africa": "🌍",
   "EU": "🇪🇺",
   "Global": "🌍"
 };
@@ -1446,6 +1471,7 @@ function parseFeed(xmlText, source) {
     // Deutsche Welle uses <dc:date>, which the browser finds as "date".
     const pub = textOf(node, "pubDate") || textOf(node, "published") || textOf(node, "updated") || textOf(node, "date") || "";
     if (!title || !link) return;
+    const labels = Array.from(node.querySelectorAll("category, subject"), (n) => n.textContent).join(" | ") + " " + link;
     items.push({
       title: cleanText(title),
       url: link.trim(),
@@ -1454,7 +1480,7 @@ function parseFeed(xmlText, source) {
       source: source.name,
       sourceRegion: source.region,
       sourceWeight: source.weight,
-      categories: source.categories
+      categories: source.topics ? source.categories.filter((c) => source.topics[c].test(labels)) : source.categories
     });
   });
   return items;
@@ -1528,8 +1554,34 @@ function scoreItem(item) {
     if (sigHits >= 3) break;
   }
   score += sigHits * 0.25;
+  score += Math.min((item.countries || 1) - 1, BIG_STORY_MAX) * BIG_STORY_POINTS;
   return score;
 }
+// How big is a story? Count the countries whose outlets have a headline about it.
+const SMALL_WORDS = new Set(("the and but for from with are was were been its his her their you your our this that these those "
+  + "what why how who when where which will would could should can may might has have had not new news year years day days "
+  + "after before over under into out off down more most than about says say said tell tells one two three first last live "
+  + "watch video amid against during while all back get gets").split(" "));
+function titleWords(title) {
+  const words = title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9]+/g) || [];
+  return new Set(words.filter((w) => w.length > 2 && !SMALL_WORDS.has(w)).map((w) => w.replace(/ies$/, "y").replace(/s$/, "")));
+}
+function sameStory(a, b, wordsNeeded = SAME_STORY_WORDS) {
+  let shared = 0;
+  for (const w of a.words) if (b.words.has(w) && ++shared >= wordsNeeded) return true;
+  return false;
+}
+function countCountries(items) {
+  items.forEach((it) => (it.words = titleWords(it.title)));
+  for (const item of items) {
+    const countries = new Set([item.sourceRegion]);
+    for (const other of items) {
+      if (!countries.has(other.sourceRegion) && sameStory(item, other)) countries.add(other.sourceRegion);
+    }
+    item.countries = countries.size;
+  }
+}
+
 function dedupe(items) {
   const seen = new Map();
   for (const item of items) {
@@ -1562,8 +1614,10 @@ function groupByCategory(allItems, forEval) {
   const buckets = {};
   const pools = {};
   CATEGORIES.forEach((c) => (buckets[c.id] = []));
-  for (const item of allItems) {
-    if (isTooOld(item)) continue;
+  const recent = allItems.filter((it) => !isTooOld(it));
+  countCountries(recent);
+  const shown = []; // everything picked so far, so no story appears twice on the page
+  for (const item of recent) {
     for (const cat of item.categories) {
       if (buckets[cat]) buckets[cat].push(item);
     }
@@ -1572,27 +1626,22 @@ function groupByCategory(allItems, forEval) {
     buckets[id].forEach((it) => (it.__score = scoreItem(it)));
     buckets[id] = dedupe(buckets[id]);
     buckets[id].sort((a, b) => b.__score - a.__score);
-    // Diversity pass: take 1 per source until we have PER_CATEGORY,
-    // then fill remaining slots from leftovers (best-scored first).
-    // This guarantees variety across publishers in each category.
+    // Best score first. No story twice, and no more than two from one country.
+    // First round: one per source and one per topic. Second round: fill any gaps.
     const picked = [];
-    const usedSources = new Set();
-    const leftovers = [];
-    for (const it of buckets[id]) {
-      if (picked.length >= PER_CATEGORY) { leftovers.push(it); continue; }
-      if (usedSources.has(it.source)) { leftovers.push(it); continue; }
-      picked.push(it);
-      usedSources.add(it.source);
-    }
-    // If we couldn't fill 5 slots from distinct sources (rare — only if very
-    // few feeds responded), fall back to leftovers in score order.
-    for (const it of leftovers) {
-      if (picked.length >= PER_CATEGORY) break;
-      picked.push(it);
+    for (const varied of [true, false]) {
+      for (const it of buckets[id]) {
+        if (picked.length >= PER_CATEGORY) break;
+        if (varied && picked.some((p) => p.source === it.source || sameStory(p, it, SAME_TOPIC_WORDS))) continue;
+        if (picked.filter((p) => p.sourceRegion === it.sourceRegion).length >= PER_COUNTRY) continue;
+        if (shown.some((p) => p.url === it.url || sameStory(p, it))) continue;
+        picked.push(it);
+        shown.push(it);
+      }
     }
     const chosen = new Set(picked);
     pools[id] = { picked, rest: buckets[id].filter((it) => !chosen.has(it)) };
-    buckets[id] = picked.map((it, idx) => ({
+    buckets[id] = picked.map(({ words, ...it }, idx) => ({
       ...it,
       id: `${id}-${idx}-${hashStr(it.url)}`,
       readingTime: estimateReadingTime(it.summary)
