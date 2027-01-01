@@ -21,7 +21,7 @@ No country gets more than two stories in a section. I added that rule after coun
 The ranking is rules. There is no AI in it. Each story's score adds up:
 
 1. **Source:** a weight between 1.00 and 1.15 that I set by hand
-2. **Freshness:** up to 1.5 points, fading over the day
+2. **Freshness:** up to 1.5 points, fading over the day. The Economist and DW Business publish less often, so theirs fade over three days
 3. **Keywords:** 0.25 points for each important word, such as "election" or "interest rate", up to three
 4. **How big it is:** 0.3 points for each other country whose outlets are covering it, up to four. Two headlines count as the same story if they share three or more words, ignoring small ones like "the" and "after"
 
@@ -32,7 +32,7 @@ Then it picks five for each section:
 - Each feed gets one story, and only gets a second if there aren't enough others
 - Feeds that cover several subjects are sorted by their own labels, so cricket doesn't end up in Business
 - Stories older than three days are left out, even if that means a section has fewer than five
-- Cartoons are left out
+- Cartoons, discount codes and shopping guides are left out. So is help with household bills, in Business
 
 Open a story and, if outlets in other countries cover it too, you see their headlines underneath: one per country, up to four. That's rules as well. Headlines match if they share three words, including names.
 
@@ -56,7 +56,7 @@ Version 2:
 
 ## Would AI pick better?
 
-`eval.html` tests that. It takes the rules' five picks for each section, mixes them with 15 other recent stories and shuffles them.
+`eval.html` tests that. It takes the rules' five picks for each section, mixes them with 15 other recent stories, normally no more than three per feed, and shuffles them.
 
 1. I pick my five without knowing which ones the rules chose
 2. An AI picks from the same list
@@ -64,7 +64,7 @@ Version 2:
 
 The plan: ten rounds on different days. I'll only swap the rules for AI if it matches clearly more of my picks, because the rules are free and instant.
 
-**Results so far:** none yet. Two practice rounds don't count, because the rules changed after them.
+**Results so far:** none yet. Three practice rounds don't count, because the rules changed after them.
 
 What this doesn't test: it measures agreement with one person, me, not which news matters most.
 
@@ -78,7 +78,7 @@ What this doesn't test: it measures agreement with one person, me, not which new
 
 - "How big it is" only compares words in headlines. It misses stories that outlets word very differently, and sometimes links two that aren't related
 - "Country" means where the outlet is based, not where the story happened. Outlets that cover the whole continent count as "Africa"
-- Nikkei Asia's feed gives no dates, so its stories rank low and can't be checked for age
+- Nikkei Asia's feed gives no dates, so its stories are treated as one day old and can't be checked for age
 
 ## Run it
 

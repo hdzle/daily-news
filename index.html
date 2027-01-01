@@ -1161,6 +1161,7 @@
 <script>
 'use strict';
 
+// "slow" outlets publish less often, so their stories fade over days, not hours.
 // "paywall" means the full article may need a subscription.
 // A feed that covers several subjects has "topics": a story only goes in a section
 // if the feed's own labels, or its web address, match.
@@ -1175,8 +1176,8 @@ const SOURCES = [
   { name: "Guardian World",    region: "UK",      weight: 1.05, categories: ["world"],                 url: "https://www.theguardian.com/world/rss" },
   { name: "DW Top Stories",    region: "Germany", weight: 1.05, categories: ["world"],                 url: "https://rss.dw.com/rdf/rss-en-top" },
   { name: "Africanews",        region: "Africa",  weight: 1.05, categories: ["world"],                 url: "https://www.africanews.com/feed/rss" },
-  { name: "AllAfrica",         region: "Africa",  weight: 1.00, categories: ["world", "business"],     url: "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
-    topics: { world: /Conflict, Peace|External Relations|International Organi/, business: /Economy, Business/ } },
+  { name: "AllAfrica",         region: "Africa",  weight: 1.00, categories: ["world"],                 url: "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
+    topics: { world: /Conflict, Peace|External Relations|International Organi/ } },
   { name: "South China Morning Post", region: "Hong Kong", paywall: true, weight: 1.05, categories: ["world", "business"], url: "https://www.scmp.com/rss/91/feed/",
     topics: { world: /\/news\/(world|asia|china)\/|\/week-asia\/politics\//, business: /\/(business|economy)\// } },
   { name: "MercoPress",        region: "Uruguay", weight: 1.05, categories: ["world", "politics", "business", "culture"], url: "https://en.mercopress.com/rss",
@@ -1196,16 +1197,19 @@ const SOURCES = [
 
   // ===== BUSINESS: markets, macro, deals — globally =====
   { name: "BBC Business",      region: "UK",      weight: 1.10, categories: ["business"],              url: "https://feeds.bbci.co.uk/news/business/rss.xml" },
-  { name: "The Economist",     region: "UK",      paywall: true, weight: 1.15, categories: ["business"],              url: "https://www.economist.com/finance-and-economics/rss.xml" },
-  { name: "Nikkei Asia",       region: "Japan",   paywall: true, weight: 1.10, categories: ["business"],              url: "https://asia.nikkei.com/rss/feed/nar" },
-  { name: "Guardian Business", region: "UK",      weight: 1.00, categories: ["business"],              url: "https://www.theguardian.com/uk/business/rss" },
-  { name: "DW Business",       region: "Germany", weight: 1.05, categories: ["business"],              url: "https://rss.dw.com/rdf/rss-en-bus" },
+  { name: "The Economist",     region: "UK",      paywall: true, slow: true, weight: 1.15, categories: ["business"],              url: "https://www.economist.com/finance-and-economics/rss.xml" },
+  { name: "Nikkei Asia",       region: "Japan",   paywall: true, weight: 1.10, categories: ["business"],              url: "https://asia.nikkei.com/rss/feed/nar",
+    topics: { business: /\.com\/(business|economy)\// } },
+  { name: "Guardian Business", region: "UK",      weight: 1.00, categories: ["business"],              url: "https://www.theguardian.com/uk/business/rss",
+    topics: { business: /\.com\/business\// } },
+  { name: "DW Business",       region: "Germany", slow: true, weight: 1.05, categories: ["business"],              url: "https://rss.dw.com/rdf/rss-en-bus" },
   { name: "France 24 Economy", region: "France",  weight: 1.05, categories: ["business"],              url: "https://www.france24.com/en/business-tech/rss" },
 
   // ===== AI & TECH =====
   { name: "The Verge",             region: "US",      weight: 1.05, categories: ["technology"],        url: "https://www.theverge.com/rss/index.xml" },
   { name: "MIT Technology Review", region: "US",      paywall: true, weight: 1.15, categories: ["technology"],        url: "https://www.technologyreview.com/feed/" },
-  { name: "Wired",                 region: "US",      paywall: true, weight: 1.05, categories: ["technology"],        url: "https://www.wired.com/feed/rss" },
+  { name: "Wired",                 region: "US",      paywall: true, weight: 1.05, categories: ["technology"],        url: "https://www.wired.com/feed/rss",
+    topics: { technology: /^(?!.*(coupons|buying guides|gear \/ deals))/i } },
   { name: "Ars Technica",          region: "US",      weight: 1.05, categories: ["technology"],        url: "https://feeds.arstechnica.com/arstechnica/index" },
   { name: "Guardian Tech",         region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://www.theguardian.com/uk/technology/rss" },
   { name: "BBC Technology",        region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
@@ -1490,6 +1494,7 @@ function parseFeed(xmlText, source) {
       sourceRegion: source.region,
       sourceWeight: source.weight,
       paywall: !!source.paywall,
+      slow: !!source.slow,
       categories: source.topics ? source.categories.filter((c) => source.topics[c].test(labels)) : source.categories
     });
   });
@@ -1550,17 +1555,21 @@ function cleanText(s) { return (s || "").replace(/\s+/g, " ").trim(); }
 const SIG_PATTERNS = SIG_TERMS.map((t) => new RegExp("\\b" + t + "(s|es)?\\b"));
 
 // Stories with no date stay in: Nikkei Asia never gives one.
+// Help with household bills isn't business news. It matters, but it isn't what the section is for.
+const HOUSEHOLD = /\b(energy|household|water) bills?\b|\benergy (debt|payment)|be entitled to/i;
+
 // Cartoons aren't news stories, so leave them out.
 const CARTOON = /[–—-] cartoon$|cartoonists on the week/i;
 
 function isTooOld(item) { return !!item.publishedAt && Date.now() - new Date(item.publishedAt) > MAX_AGE_MS; }
 
+// Nikkei Asia gives no dates. Its feed covers about the last two days, so assume one day old.
+const ageHours = (item) => (item.publishedAt ? (Date.now() - new Date(item.publishedAt)) / 3600000 : 24);
+
 function scoreItem(item) {
   let score = item.sourceWeight || 1;
-  if (item.publishedAt) {
-    const ageHrs = (Date.now() - new Date(item.publishedAt).getTime()) / 3600000;
-    if (!isNaN(ageHrs) && ageHrs >= 0) score += Math.exp(-ageHrs / 18) * 1.5;
-  }
+  const ageHrs = ageHours(item);
+  if (ageHrs >= 0) score += Math.exp(-ageHrs / (item.slow ? 72 : 18)) * 1.5;
   const haystack = (item.title + " " + item.summary).toLowerCase();
   let sigHits = 0;
   for (const pattern of SIG_PATTERNS) {
@@ -1643,13 +1652,17 @@ function dedupe(items) {
 // Save a test set for eval.html: the five picks plus 15 other recent stories per
 // section, in random order, so the picks can't be spotted.
 const EVAL_POOL = 20;
+const EVAL_PER_SOURCE = 3; // so outlets that publish a lot don't fill the list
 function saveCandidates(pools) {
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const out = {};
   for (const c of CATEGORIES) {
     const { picked, rest } = pools[c.id];
-    const recent = rest.filter((it) => it.publishedAt && Date.now() - new Date(it.publishedAt) < 36 * 3600000);
-    const others = shuffle(recent).slice(0, EVAL_POOL - picked.length);
+    const recent = shuffle(rest.filter((it) => it.slow || ageHours(it) < 36));
+    const fromSource = {};
+    const capped = recent.filter((it) => (fromSource[it.source] = (fromSource[it.source] || 0) + 1) <= EVAL_PER_SOURCE);
+    const extra = recent.filter((it) => !capped.includes(it)); // only used if there aren't enough
+    const others = [...capped, ...extra].slice(0, EVAL_POOL - picked.length);
     out[c.id] = {
       label: c.label,
       items: shuffle([...picked.map((it) => ({ it, rule: true })), ...others.map((it) => ({ it, rule: false }))])
@@ -1669,6 +1682,7 @@ function groupByCategory(allItems, forEval) {
   const shown = []; // everything picked so far, so no story appears twice on the page
   for (const item of recent) {
     for (const cat of item.categories) {
+      if (cat === "business" && HOUSEHOLD.test(item.title)) continue;
       if (buckets[cat]) buckets[cat].push(item);
     }
   }
