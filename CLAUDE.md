@@ -23,5 +23,7 @@ A calm news page. Five stories in each of six sections, readable in five minutes
 
 ## While the eval is running
 
-- Leave the ranking, keywords and feed list alone until all ten rounds are done. Layout changes are fine
+- Leave the ranking, keywords and feed list alone until the eval is over. Layout changes are fine
+- The bar is set, so don't change it: stop after five rounds if either side leads by 15 points. Otherwise do ten, and AI needs a 10-point lead
+- Never show Hawi the rules' picks or the AI's picks before Hawi has answered that round
 - Keep the storage names that start with `hawi-daily-news`. The results sit behind them

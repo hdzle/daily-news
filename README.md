@@ -62,9 +62,17 @@ Version 2:
 2. An AI picks from the same list
 3. The page counts how many of my picks each one matched, next to what pure luck would score
 
-The plan: ten rounds on different days. I'll only swap the rules for AI if it matches clearly more of my picks, because the rules are free and instant.
+I set the bar before the first real round, so I can't move it to suit the scores:
+
+- **After five rounds:** if either one is ahead by 15 points or more, I stop there
+- **Otherwise, after ten rounds:** the AI needs to be ahead by at least 10 points
+- **Anything closer:** the rules stay. They're free and instant, and I can explain every pick
+
+If both score close to luck, neither one knows what I like yet, and I'll look at what they missed. The rules and feeds are frozen until the test is over. Every round is on a different day, and the AI is Claude Haiku each time, because it's cheap enough that I'd really use it.
 
 **Results so far:** none yet. Three practice rounds don't count, because the rules changed after them.
+
+Practice was still worth it. In the third round the rules matched none of my Business picks. The section was full of household energy bills, and The Economist and Nikkei Asia weren't getting a fair chance. I fixed that before starting.
 
 What this doesn't test: it measures agreement with one person, me, not which news matters most.
 
