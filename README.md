@@ -1,10 +1,20 @@
 # Hawi's Daily News
 
-A one-page news briefing. It reads 36 free feeds from newsrooms around the world and shows the five top stories in each of six sections: World, Politics, Business, AI & Tech, Culture and Sports.
+A one-page news briefing. It reads 44 free feeds from newsrooms around the world and shows the five top stories in each of six sections: World, Politics, Business, AI & Tech, Culture and Sports.
 
 I built it with AI because I was tired of checking 20 different news sources.
 
 **Try it:** https://hdizzles-daily-news.netlify.app
+
+## Why I built this
+
+My dad taught me early on that every news source has a bias. It's in how they report things, but also in what they choose to report, and most of them put their own region first. So if you want to know what's going on, read news from different countries and make up your own mind.
+
+I'm from Ethiopia and grew up in Germany, so that's what we did at home. Al Jazeera, CNN, the BBC, Ethiopian news, and the German news every day.
+
+As an adult I struggle to keep up with all that. I wanted one page with the big stories from around the world, and not only the US. Some days I only have time to skim the headlines. Other days I want to sit down and read properly.
+
+No country gets more than two stories in a section. I added that rule after counting where my stories were coming from, because having lots of sources didn't mean I was getting lots of perspectives.
 
 ## How it picks stories
 
@@ -13,8 +23,15 @@ The ranking is rules. There is no AI in it. Each story's score adds up:
 1. **Source:** a weight between 1.00 and 1.15 that I set by hand
 2. **Freshness:** up to 1.5 points, fading over the day
 3. **Keywords:** 0.25 points for each important word, such as "election" or "interest rate", up to three
+4. **How big it is:** 0.3 points for each other country whose outlets are covering it, up to four. Two headlines count as the same story if they share three or more words, ignoring small ones like "the" and "after"
 
-Headlines that start the same way are merged. Then each feed gets one story per section, and only gets a second if there aren't enough others. Stories older than three days are left out, even if that means a section has fewer than five.
+Then it picks five for each section:
+
+- No country gets more than two stories in a section
+- A story only appears once on the page
+- Each feed gets one story, and only gets a second if there aren't enough others
+- Feeds that cover several subjects are sorted by their own labels, so cricket doesn't end up in Business
+- Stories older than three days are left out, even if that means a section has fewer than five
 
 There is also a one-word "vibe" for the day, worked out from the words in the headlines.
 
@@ -54,6 +71,8 @@ What this doesn't test: it measures agreement with one person, me, not which new
 
 ## Known issues
 
+- "How big it is" only compares words in headlines. It misses stories that outlets word very differently, and sometimes links two that aren't related
+- "Country" means where the outlet is based, not where the story happened. Outlets that cover the whole continent count as "Africa"
 - Nikkei Asia's feed gives no dates, so its stories rank low and can't be checked for age
 
 ## Run it
