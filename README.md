@@ -20,9 +20,11 @@ My dad taught me early on that every news source has a bias. It's in how they re
 
 I'm from Ethiopia and grew up in Germany, so that's what we did at home. Al Jazeera, CNN, the BBC, Ethiopian news, and the German news every day.
 
-As an adult I struggle to keep up with all that. I wanted one page with the big stories from around the world, and not only the US. Some days I only have time to skim the headlines. Other days I want to sit down and read properly.
+As an adult I struggle to keep up with all that. I wanted one page with the big stories from around the world, and not only the US. Some days I only have time to skim the headlines; other days I want to sit down and read properly.
 
 At first I had lots of sources, but most of the stories still came from the UK and US, which is why no country gets more than two stories in a section now.
+
+This is the first project I'm building in public, so you'll see the mistakes and the changes as well as the finished bits. I built the first version privately and put it on GitHub on 1 January 2027, when I rebuilt it.
 
 ## How it picks stories
 
