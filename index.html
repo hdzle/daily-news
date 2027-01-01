@@ -1670,7 +1670,7 @@ function buildBriefing(results, complete) {
     totalSources: SOURCES.length,
     hadFeedErrors: okSources < results.length,
     feedStatuses,
-    categories: CATEGORIES.map((c) => ({ id: c.id, label: c.label, brief: c.brief, items: buckets[c.id] || [] }))
+    categories: CATEGORIES.map((c) => ({ id: c.id, label: c.label, items: buckets[c.id] || [] }))
   };
 }
 
