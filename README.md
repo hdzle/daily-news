@@ -32,6 +32,7 @@ Then it picks five for each section:
 - Each feed gets one story, and only gets a second if there aren't enough others
 - Feeds that cover several subjects are sorted by their own labels, so cricket doesn't end up in Business
 - Stories older than three days are left out, even if that means a section has fewer than five
+- Cartoons are left out
 
 There is also a one-word "vibe" for the day, worked out from the words in the headlines.
 
