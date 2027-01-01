@@ -34,6 +34,10 @@ Then it picks five for each section:
 - Stories older than three days are left out, even if that means a section has fewer than five
 - Cartoons are left out
 
+Open a story and, if outlets in other countries cover it too, you see their headlines underneath: one per country, up to four. That's rules as well. Headlines match if they share three words, including names.
+
+Some outlets charge for full articles. Those are marked "may need a subscription", and if a free outlet from the same country has the story, its headline is shown instead.
+
 There is also a one-word "vibe" for the day, worked out from the words in the headlines.
 
 ## It was slow, then it stopped. Here's why

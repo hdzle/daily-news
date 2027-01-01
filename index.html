@@ -526,6 +526,13 @@
     transition: transform 0.15s, background-color 0.15s;
   }
   .read-source:hover { transform: translateY(-1px); }
+  .angles { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.14); }
+  .angles h4 { margin: 0 0 .25rem; font-size: .875rem; font-weight: 600; }
+  .angle { display: block; padding: .75rem 0; color: inherit; text-decoration: none; }
+  .angle + .angle { border-top: 1px solid rgba(255,255,255,.08); }
+  .angle-source { display: block; font-size: .75rem; opacity: .7; }
+  .angle-title { display: block; margin-top: .2rem; font-size: .9375rem; line-height: 1.4; }
+  .angle:hover .angle-title { text-decoration: underline; }
   .read-source svg { width: 13px; height: 13px; }
   .mark-read {
     display: inline-flex; align-items: center; gap: 0.4rem;
@@ -1154,6 +1161,7 @@
 <script>
 'use strict';
 
+// "paywall" means the full article may need a subscription.
 // A feed that covers several subjects has "topics": a story only goes in a section
 // if the feed's own labels, or its web address, match.
 const SOURCES = [
@@ -1169,7 +1177,7 @@ const SOURCES = [
   { name: "Africanews",        region: "Africa",  weight: 1.05, categories: ["world"],                 url: "https://www.africanews.com/feed/rss" },
   { name: "AllAfrica",         region: "Africa",  weight: 1.00, categories: ["world", "business"],     url: "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
     topics: { world: /Conflict, Peace|External Relations|International Organi/, business: /Economy, Business/ } },
-  { name: "South China Morning Post", region: "Hong Kong", weight: 1.05, categories: ["world", "business"], url: "https://www.scmp.com/rss/91/feed/",
+  { name: "South China Morning Post", region: "Hong Kong", paywall: true, weight: 1.05, categories: ["world", "business"], url: "https://www.scmp.com/rss/91/feed/",
     topics: { world: /\/news\/(world|asia|china)\/|\/week-asia\/politics\//, business: /\/(business|economy)\// } },
   { name: "MercoPress",        region: "Uruguay", weight: 1.05, categories: ["world", "politics", "business", "culture"], url: "https://en.mercopress.com/rss",
     topics: { world: /International/, politics: /Politics/, business: /Economy|Energy/, culture: /Entertainment/ } },
@@ -1181,27 +1189,27 @@ const SOURCES = [
   { name: "NPR Politics",            region: "US",      weight: 1.05, categories: ["politics"],        url: "https://feeds.npr.org/1014/rss.xml" },
   { name: "France 24 Europe",        region: "France",  weight: 1.05, categories: ["politics"],        url: "https://www.france24.com/en/europe/rss" },
   { name: "DW Politics",             region: "Germany", weight: 1.05, categories: ["politics"],        url: "https://rss.dw.com/rdf/rss-en-eu" },
-  { name: "The Africa Report",       region: "Africa",  weight: 1.05, categories: ["politics", "business"], url: "https://www.theafricareport.com/feed/",
+  { name: "The Africa Report",       region: "Africa",  paywall: true, weight: 1.05, categories: ["politics", "business"], url: "https://www.theafricareport.com/feed/",
     topics: { politics: /Politics/, business: /Business|Economy/ } },
   { name: "Daily Maverick",          region: "South Africa", weight: 1.05, categories: ["politics", "business", "culture", "sports"], url: "https://www.dailymaverick.co.za/dmrss/",
     topics: { politics: /Politics|World/, business: /Business Maverick/, culture: /Maverick Life/, sports: /Sport/ } },
 
   // ===== BUSINESS: markets, macro, deals — globally =====
   { name: "BBC Business",      region: "UK",      weight: 1.10, categories: ["business"],              url: "https://feeds.bbci.co.uk/news/business/rss.xml" },
-  { name: "The Economist",     region: "UK",      weight: 1.15, categories: ["business"],              url: "https://www.economist.com/finance-and-economics/rss.xml" },
-  { name: "Nikkei Asia",       region: "Japan",   weight: 1.10, categories: ["business"],              url: "https://asia.nikkei.com/rss/feed/nar" },
+  { name: "The Economist",     region: "UK",      paywall: true, weight: 1.15, categories: ["business"],              url: "https://www.economist.com/finance-and-economics/rss.xml" },
+  { name: "Nikkei Asia",       region: "Japan",   paywall: true, weight: 1.10, categories: ["business"],              url: "https://asia.nikkei.com/rss/feed/nar" },
   { name: "Guardian Business", region: "UK",      weight: 1.00, categories: ["business"],              url: "https://www.theguardian.com/uk/business/rss" },
   { name: "DW Business",       region: "Germany", weight: 1.05, categories: ["business"],              url: "https://rss.dw.com/rdf/rss-en-bus" },
   { name: "France 24 Economy", region: "France",  weight: 1.05, categories: ["business"],              url: "https://www.france24.com/en/business-tech/rss" },
 
   // ===== AI & TECH =====
   { name: "The Verge",             region: "US",      weight: 1.05, categories: ["technology"],        url: "https://www.theverge.com/rss/index.xml" },
-  { name: "MIT Technology Review", region: "US",      weight: 1.15, categories: ["technology"],        url: "https://www.technologyreview.com/feed/" },
-  { name: "Wired",                 region: "US",      weight: 1.05, categories: ["technology"],        url: "https://www.wired.com/feed/rss" },
+  { name: "MIT Technology Review", region: "US",      paywall: true, weight: 1.15, categories: ["technology"],        url: "https://www.technologyreview.com/feed/" },
+  { name: "Wired",                 region: "US",      paywall: true, weight: 1.05, categories: ["technology"],        url: "https://www.wired.com/feed/rss" },
   { name: "Ars Technica",          region: "US",      weight: 1.05, categories: ["technology"],        url: "https://feeds.arstechnica.com/arstechnica/index" },
   { name: "Guardian Tech",         region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://www.theguardian.com/uk/technology/rss" },
   { name: "BBC Technology",        region: "UK",      weight: 1.05, categories: ["technology"],        url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
-  { name: "SCMP Tech",             region: "Hong Kong", weight: 1.05, categories: ["technology"],      url: "https://www.scmp.com/rss/36/feed/",
+  { name: "SCMP Tech",             region: "Hong Kong", paywall: true, weight: 1.05, categories: ["technology"],      url: "https://www.scmp.com/rss/36/feed/",
     topics: { technology: /\.com\/tech\// } },
 
   // ===== CULTURE: books, film, music, art — globally =====
@@ -1261,6 +1269,7 @@ const PER_CATEGORY = 5;
 const PER_COUNTRY = 2;                      // most stories one country's outlets can have in a section
 const SAME_STORY_WORDS = 3;                 // headlines sharing this many words are about the same story
 const SAME_TOPIC_WORDS = 2;                 // sharing this many is close enough to avoid in one section
+const MAX_ANGLES = 4;                       // other countries' headlines shown under a story
 const BIG_STORY_POINTS = 0.3;               // for each other country covering the story...
 const BIG_STORY_MAX = 4;                    // ...up to this many
 const MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000; // a shorter section is better than old news
@@ -1480,6 +1489,7 @@ function parseFeed(xmlText, source) {
       source: source.name,
       sourceRegion: source.region,
       sourceWeight: source.weight,
+      paywall: !!source.paywall,
       categories: source.topics ? source.categories.filter((c) => source.topics[c].test(labels)) : source.categories
     });
   });
@@ -1586,6 +1596,41 @@ function countCountries(items) {
   }
 }
 
+// Same story, different angle: how outlets in other countries headline a story.
+// A wrong match looks silly here, so this is stricter than sameStory. Headlines must
+// share three words, and those must include names or be unusual words.
+const RARE_ENOUGH = 15;
+function angleFinder(items) {
+  const howMany = {}, capital = {}, small = {};
+  for (const it of items) {
+    for (const w of it.words) howMany[w] = (howMany[w] || 0) + 1;
+    // A name has a capital letter in the middle of a sentence.
+    for (const [, word] of it.summary.matchAll(/[a-z,] ([A-Za-z]{3,})/g)) {
+      const count = /^[A-Z]/.test(word) ? capital : small;
+      for (const w of titleWords(word)) count[w] = (count[w] || 0) + 1;
+    }
+  }
+  const isName = (w) => (capital[w] || 0) > (small[w] || 0);
+  return (item) => {
+    const best = {}; // one per country
+    for (const other of items) {
+      if (other.sourceRegion === item.sourceRegion) continue;
+      const shared = [...item.words].filter((w) => other.words.has(w));
+      if (shared.length < SAME_STORY_WORDS) continue;
+      const names = shared.filter(isName).length;
+      const rarity = shared.reduce((sum, w) => sum + Math.log(items.length / howMany[w]), 0);
+      if (!(names >= 2 || (names === 1 && rarity >= RARE_ENOUGH))) continue;
+      const now = best[other.sourceRegion];
+      // Prefer one that's free to read, then the closest match.
+      if (!now || (now.it.paywall && !other.paywall) || (now.it.paywall === other.paywall && rarity > now.rarity)) {
+        best[other.sourceRegion] = { it: other, rarity };
+      }
+    }
+    return Object.values(best).sort((a, b) => b.rarity - a.rarity).slice(0, MAX_ANGLES)
+      .map(({ it }) => ({ title: it.title, url: it.url, source: it.source, sourceRegion: it.sourceRegion, paywall: it.paywall }));
+  };
+}
+
 function dedupe(items) {
   const seen = new Map();
   for (const item of items) {
@@ -1620,6 +1665,7 @@ function groupByCategory(allItems, forEval) {
   CATEGORIES.forEach((c) => (buckets[c.id] = []));
   const recent = allItems.filter((it) => !isTooOld(it) && !CARTOON.test(it.title));
   countCountries(recent);
+  const findAngles = angleFinder(recent);
   const shown = []; // everything picked so far, so no story appears twice on the page
   for (const item of recent) {
     for (const cat of item.categories) {
@@ -1648,7 +1694,8 @@ function groupByCategory(allItems, forEval) {
     buckets[id] = picked.map(({ words, ...it }, idx) => ({
       ...it,
       id: `${id}-${idx}-${hashStr(it.url)}`,
-      readingTime: estimateReadingTime(it.summary)
+      readingTime: estimateReadingTime(it.summary),
+      angles: findAngles({ ...it, words })
     }));
   }
   if (forEval) saveCandidates(pools);
@@ -2220,6 +2267,7 @@ function renderStories(cat) {
     const tags = el("div", { class: "tags" });
     tags.append(el("span", null, selected.readingTime));
     tags.append(el("span", null, flagFor(selected.sourceRegion) + " " + selected.source));
+    if (selected.paywall) tags.append(el("span", null, "May need a subscription"));
     if (isRead(selected.url)) tags.append(el("span", null, "✓ Read"));
     if (isSaved(selected.url)) tags.append(el("span", null, "🔖 Saved"));
     article.append(tags);
@@ -2261,6 +2309,21 @@ function renderStories(cat) {
     );
     actions.append(saveBtn);
     article.append(actions);
+
+    const angles = selected.angles || [];
+    if (angles.length) {
+      const box = el("section", { class: "angles" });
+      box.append(el("h4", null, "Same story, different angle"));
+      angles.forEach((a) => {
+        const link = el("a", { class: "angle", href: a.url, target: "_blank", rel: "noreferrer" });
+        link.append(
+          el("span", { class: "angle-source" }, flagFor(a.sourceRegion) + " " + a.source + (a.paywall ? " · may need a subscription" : "")),
+          el("span", { class: "angle-title" }, a.title)
+        );
+        box.append(link);
+      });
+      article.append(box);
+    }
 
     briefPanel.append(article);
   } else {
@@ -2328,6 +2391,11 @@ function renderStoryMeta(item, read) {
   meta.append(el("span", null, flagFor(item.sourceRegion) + " " + item.source));
   meta.append(el("span", { class: "dot" }));
   meta.append(el("span", null, fmtRelative(item.publishedAt)));
+  const angles = (item.angles || []).length;
+  if (angles) {
+    meta.append(el("span", { class: "dot" }));
+    meta.append(el("span", null, "+" + angles + (angles === 1 ? " angle" : " angles")));
+  }
   return meta;
 }
 
